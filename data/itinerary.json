@@ -763,37 +763,44 @@
   "jokulsarlon-2": {
    "name": "Jökulsárlón",
    "lat": 64.04955243187426,
-   "lng": -16.188951886717962
+   "lng": -16.188951886717962,
+   "intro": "位於冰島東南部、瓦特納冰川國家公園南端，是冰島面積最大的冰河湖，也是冰島最深或第二深的湖泊之一（深度約 200 公尺以上，面積約 18 平方公里並持續擴大）。它於 1930 年代隨著冰川退縮形成，湖面漂浮著從冰舌崩落的巨大藍冰，並常有海豹出沒。"
   },
   "diamond-beach-ice-on-beach": {
    "name": "Diamond Beach-ice on beach",
    "lat": 64.04443421961057,
-   "lng": -16.1776908754687
+   "lng": -16.1776908754687,
+   "intro": "位於冰島東南部，緊鄰著名的傑古沙龍冰河湖（Jökulsárlón）與一號環島公路。冰川融化崩落的冰塊順著河道漂入大西洋，再被海浪沖回漆黑的火山沙灘上。在陽光折射下，晶瑩剔透的碎冰宛如散落黑絨布上的巨型鑽石。"
   },
   "diamond-beach-ice-in-lake": {
    "name": "Diamond Beach-ice in lake",
    "lat": 64.04943572741742,
-   "lng": -16.180647981226826
+   "lng": -16.180647981226826,
+   "intro": "源自瓦特納冰川（Vatnajökull）的布雷達默克冰舌（Breiðamerkurjökull）融化崩解後，先落入傑古沙龍冰河湖中漂流在冰河上呈現冰河浮冰壯麗的景觀。"
   },
   "crystal-blue-ice-cave-super-jeep-tour-me": {
    "name": "Crystal Blue Ice Cave Super Jeep Tour Meeting Point(Jökulsárlón)",
    "lat": 64.0473431,
-   "lng": -16.1784974
+   "lng": -16.1784974,
+   "intro": "水晶藍冰洞超級吉普車之旅（Crystal Blue Ice Cave Super Jeep Tour）是冬季造訪冰島傑古沙龍冰河湖（Jökulsárlón）最受歡迎的行程，全程約 2.5 至 3.5 小時，帶領旅客深入瓦特納冰川國家公園（Vatnajökull National Park）探訪天然形成的絕美藍冰洞。"
   },
   "fjallsarlon-2": {
    "name": "Fjallsárlón",
    "lat": 64.0179012212489,
-   "lng": -16.393108042046254
+   "lng": -16.393108042046254,
+   "intro": "位於冰島東南部瓦特納冰川南端，距離知名景點傑古沙龍冰河湖以西約 10 公里（車程約 10 至 15 分鐘）。這裡規模較小、遊客相對少，能更近距離欣賞冰川冰舌與漂浮冰山，氣氛清幽。"
   },
   "mulagljufur-2": {
    "name": "Múlagljúfur",
    "lat": 63.98996149108816,
-   "lng": -16.462944608238537
+   "lng": -16.462944608238537,
+   "intro": "位於冰島東南部、瓦特納冰川國家公園（Vatnajökull National Park）邊緣，因其披滿翠綠苔蘚的陡峭岩壁與深谷中奔騰的雙瀑布，展現出如電影《侏羅紀公園》般的原始史前地貌，被台灣與華語旅客暱稱為「侏儸紀峽谷」。"
   },
   "hofskirkja-2": {
    "name": "Hofskirkja",
    "lat": 63.906943720451174,
-   "lng": -16.70683117310383
+   "lng": -16.70683117310383,
+   "intro": "位於冰島東南部的霍夫村（Hof），是冰島最後一座以傳統草皮工法建造的教堂，也是現存僅有的六座歷史草皮教堂之一。它如童話小屋般隱身在瓦特納冰川國家公園南緣，是環島 1 號公路上極具代表性的文化地標。"
   },
   "litla-hof": {
    "name": "Litla Hof",
@@ -803,7 +810,8 @@
   "vatnajokull-blue-ice-glacier-hike-meetin": {
    "name": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell)",
    "lat": 64.016098,
-   "lng": -16.968208
+   "lng": -16.968208,
+   "intro": "瓦特納冰川（Vatnajökull）是歐洲體積最大的冰川，也是冰島最受歡迎的冰川健行聖地。 由於冰川地形多變且暗藏深不見底的冰裂縫，所有健行活動都必須報名當地專業旅行團（Local Tour），由合格嚮導帶領並提供安全裝備才能進行。"
   },
   "fjadrargljufur-parking": {
    "name": "Fjaðrárgljúfur parking",
@@ -813,12 +821,14 @@
   "fjadrargljufur-2": {
    "name": "Fjaðrárgljúfur",
    "lat": 63.779527433827525,
-   "lng": -18.17693295525996
+   "lng": -18.17693295525996,
+   "intro": "位於冰島南部教堂鎮（Kirkjubæjarklaustur）附近，是一座深約 100 公尺、長約 2 公里的冰河時期峽谷。 峽谷形成於約 9,000 年前的冰河時期末期，由冰川融水切割鬆軟的火山凝灰岩而成。蜿蜒的翠綠色菲亞德拉河（Fjaðrá）流經谷底，兩側陡峭岩壁覆蓋著厚實的綠色苔蘚，與深色岩石形成強烈對比。它因俯瞰形狀宛如一根羽毛而得名，並曾因歌手小賈斯汀（Justin Bieber）的 MV《I'll Show You》與影集《權力遊戲》在此取景而聲名大噪。"
   },
   "skaftarhreppur-waterfall": {
    "name": "Skaftárhreppur Waterfall",
    "lat": 63.80139986240375,
-   "lng": -18.19709102565884
+   "lng": -18.19709102565884,
+   "intro": "位於冰島南部的 Skaftárhreppur 市鎮（靠近 Kirkjubæjarklaustur 與羽毛河峽谷 Fjaðrárgljúfur 附近），是一處較為小眾且風景清幽的自然瀑布景點。"
   },
   "reynir-guesthouse": {
    "name": "Reynir Guesthouse",
@@ -1546,7 +1556,8 @@
      "id": "is2npmu8",
      "spot": "vatnajokull-blue-ice-glacier-hike-meetin",
      "note": "瓦特那冰川藍冰健行 09:30–13:30\n9:10前需報到完畢",
-     "title": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell)-冰川健行集合點"
+     "title": "Vatnajökull Blue Ice Glacier Hike Meeting Point (Skaftafell)-冰川健行集合點",
+     "remind": "全年皆可參加。夏季（6–8 月）日照長、氣溫較宜人；冬季（10–3 月）則有機會參加「冰川健行＋藍冰洞探險」的季節限定組合團。"
     },
     {
      "id": "iypalqsb",
@@ -1797,6 +1808,6 @@
    ]
   }
  ],
- "updated": "2026-11-27T06:20:24.195Z",
+ "updated": "2026-12-02T03:11:15.239Z",
  "by": "JC"
 }
