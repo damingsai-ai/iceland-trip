@@ -72,7 +72,7 @@ async function login(pw,nm){let r;try{r=await fetch(WORKER_URL+'/check?file='+FI
  PW=pw;ME=nm;LS.set('bdPw',pw);LS.set('bdName',nm)}
 async function getRemote(){const r=await wFetch('/data?file='+FILE);if(r.status===401){PW='';LS.del('bdPw');throw '密碼已變更，請重新登入'}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||('編輯服務錯誤 '+r.status);
- const data=j.content?JSON.parse(b64d(j.content)):null;
+ let data=null;if(j.content){const t=b64d(j.content).trim();if(t){try{data=JSON.parse(t)}catch(e){throw 'data/badminton.json 內容不是正確的 JSON，請到 GitHub 刪除該檔案或修正後再試'}}}
  if(data&&!data.users&&(data.days||data.posts))throw 'Worker 不認得 badminton 檔案，請更新 worker.js';
  return{data,sha:j.sha||null}}
 async function loadUser(){const g=await getRemote();const mine=g.data&&g.data.users&&g.data.users[ME];
