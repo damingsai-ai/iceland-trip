@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>冰島旅遊規劃</title>
+<title>個人網站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap">
 <style>
-/* 版面：深峽灣色的開頭橫幅（標題＋真實路線縮圖），下方左側選單、右側公佈欄，手機改為上下排列 */
+/* 版面：開頭是個人介紹橫幅；下方左欄「關於我」＋功能分類（大分類→子分類區塊），右欄公佈欄；手機改為上下排列 */
 :root{
- --bg:#f2f5f7;--surface:#ffffff;--ink:#15232d;--mut:#5a6a76;--line:#d8e1e7;
- --acc:#1f5f86;--acc-ink:#ffffff;--moss:#2c7a5e;--lava:#b4532a;
- --hero:#173a50;--hero-ink:#eef5f9;--hero-mut:#a9c3d3;--route:#cfe6f2;
+ --bg:#f2f5f7;--surface:#ffffff;--tint:#eaf1f5;--ink:#15232d;--mut:#5a6a76;--line:#d8e1e7;
+ --acc:#1f5f86;--moss:#2c7a5e;--lava:#b4532a;
+ --hero:#173a50;--hero-ink:#eef5f9;--hero-mut:#a9c3d3;--route:#1f5f86;
  --serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
- --bg:#0e1418;--surface:#162028;--ink:#e3ecf1;--mut:#93a3ae;--line:#26343e;
- --acc:#7db6da;--acc-ink:#0e1418;--moss:#6cc3a0;--lava:#e3895c;
- --hero:#10283a;--hero-ink:#eaf3f8;--hero-mut:#8fb0c4;--route:#a9d3ea;color-scheme:dark}}
+ --bg:#0e1418;--surface:#162028;--tint:#1b2a35;--ink:#e3ecf1;--mut:#93a3ae;--line:#26343e;
+ --acc:#7db6da;--moss:#6cc3a0;--lava:#e3895c;
+ --hero:#10283a;--hero-ink:#eaf3f8;--hero-mut:#8fb0c4;--route:#7db6da;color-scheme:dark}}
 :root[data-theme="dark"]{
- --bg:#0e1418;--surface:#162028;--ink:#e3ecf1;--mut:#93a3ae;--line:#26343e;
- --acc:#7db6da;--acc-ink:#0e1418;--moss:#6cc3a0;--lava:#e3895c;
- --hero:#10283a;--hero-ink:#eaf3f8;--hero-mut:#8fb0c4;--route:#a9d3ea;color-scheme:dark}
+ --bg:#0e1418;--surface:#162028;--tint:#1b2a35;--ink:#e3ecf1;--mut:#93a3ae;--line:#26343e;
+ --acc:#7db6da;--moss:#6cc3a0;--lava:#e3895c;
+ --hero:#10283a;--hero-ink:#eaf3f8;--hero-mut:#8fb0c4;--route:#7db6da;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans)}
@@ -29,38 +29,50 @@ a{color:var(--acc)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 .wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-/* 開頭橫幅 */
+/* 開頭：個人介紹 */
 .hero{background:var(--hero);color:var(--hero-ink)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:40px 36px}
-.eyebrow{margin:0 0 8px;color:var(--hero-mut);font-size:13px;letter-spacing:.12em}
-.hero h1{margin:0;font:700 clamp(30px,5vw,46px)/1.2 var(--serif);text-wrap:balance;letter-spacing:.02em}
-.when{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:16px;font-variant-numeric:tabular-nums}
-.chip{display:inline-flex;align-items:baseline;gap:6px;background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:4px 12px;font-size:14px}
-.chip b{font-size:20px;font-weight:700}
-.dates{color:var(--hero-mut);font-size:14px}
-.routefig{margin:0;min-width:0}
-.routefig svg{display:block;width:100%;height:auto;max-height:260px}
-.routefig figcaption{color:var(--hero-mut);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding-block:40px 34px}
+.av{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;border:2px solid #ffffff38;font:700 40px/1 var(--serif);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.hero h1{margin:0;font:700 clamp(28px,4.6vw,42px)/1.25 var(--serif);text-wrap:balance;letter-spacing:.02em}
+.tag{margin:6px 0 0;color:var(--hero-mut);font-size:16px;max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{color:var(--hero-ink);text-decoration:none;border:1px solid #ffffff38;border-radius:999px;padding:3px 12px;font-size:13px}
+.links a:hover{background:#ffffff14}
 
 /* 主體 */
-main.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:28px 40px}
-section h2{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font:700 20px/1.3 var(--serif)}
-section h2 small{font:400 12px var(--sans);color:var(--mut)}
-.grp+.grp{margin-top:26px}
-.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--acc);transform:translateY(-1px)}
-.card .ic{grid-row:span 2;font-size:26px;line-height:1.2}
-.card b{font-weight:700;font-size:16px}
-.card b .ext{font-weight:400;font-size:12px;color:var(--mut);margin-left:4px}
-.card span{color:var(--mut);font-size:13px;line-height:1.5}
-
-.about{margin-top:28px}
-.about p{margin:0 0 10px;max-width:62ch}
-.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 20px;margin:14px 0 0;padding:0}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding-block:28px 44px}
+h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 12px;font:700 21px/1.3 var(--serif)}
+h2 small{font:400 13px var(--sans);color:var(--mut)}
+.about p{margin:0 0 10px;max-width:64ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 20px;margin:12px 0 0;padding:0}
 .facts div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .facts dt{color:var(--mut);font-size:13px}.facts dd{margin:0}
+#cats{margin-top:30px;display:grid;gap:30px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:start;padding:13px 15px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--acc);transform:translateY(-1px)}
+.card .ic{grid-row:span 2;font-size:25px;line-height:1.25}
+.card b{font-size:16px}
+.card b .ext{font-weight:400;font-size:12px;color:var(--mut);margin-left:4px}
+.card span{color:var(--mut);font-size:13px;line-height:1.5}
+.cat>.menu{margin-bottom:14px}
 
+/* 子分類（例如旅行底下的地區） */
+.region{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.region+.region{margin-top:14px}
+.rh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;background:var(--tint);border-bottom:1px solid var(--line)}
+.rh h3{margin:0;font:700 19px/1.3 var(--serif)}
+.rdesc{margin:2px 0 0;color:var(--mut);font-size:13px}
+.when{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:1px 10px}
+.chip b{font-size:16px}
+.dates{color:var(--mut)}
+.mini{display:block;width:150px;height:auto;max-height:96px}
+.region .menu{padding:14px 16px}
+.region .card{background:var(--bg)}
+
+/* 公佈欄 */
 .board{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-self:start}
 .post{padding:12px 0;border-top:1px solid var(--line)}
 .post:first-of-type{border-top:0;padding-top:2px}
@@ -77,50 +89,44 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;p
 footer a{color:var(--mut)}
 
 @media (max-width:820px){
- .hero .wrap{grid-template-columns:1fr;padding-block:28px 22px;gap:14px}
- .routefig svg{max-height:200px}
- main.wrap{grid-template-columns:1fr;gap:24px;padding-block:22px 32px}
- main.wrap>div{display:contents}
- #s-menu{order:1}.board{order:2}.about{order:3;margin-top:0}
+ .me{padding-block:28px 24px;gap:16px}.av{width:72px;height:72px;font-size:32px}
+ main.wrap{grid-template-columns:1fr;gap:26px;padding-block:22px 34px}
+ main.wrap>.col{display:contents}
+ .about{order:1}#cats{order:2;margin-top:0}.board{order:3}
 }
+@media (max-width:480px){.rh{grid-template-columns:1fr}.mini{width:100%;max-width:240px;max-height:120px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<header class="hero">
- <div class="wrap">
-  <div>
-   <p class="eyebrow" id="sub"></p>
-   <h1 id="ttl"></h1>
-   <div class="when"><span class="chip" id="cd" hidden></span><span class="dates" id="dates"></span></div>
-  </div>
-  <figure class="routefig" id="rf" hidden><svg id="route" viewBox="0 0 400 250" role="img" aria-label="環島路線示意"></svg><figcaption id="rcap"></figcaption></figure>
- </div>
-</header>
+<header class="hero"><div class="wrap me">
+ <div class="av" id="av" aria-hidden="true"></div>
+ <div><h1 id="name"></h1><p class="tag" id="tag"></p><nav class="links" id="links" aria-label="聯絡方式"></nav></div>
+</div></header>
 
 <main class="wrap">
- <div>
-  <section id="s-menu" aria-label="選單"><div id="menu"></div></section>
-  <section class="about" aria-labelledby="h-about"><h2 id="h-about">關於這趟旅程</h2><div id="intro"></div><dl class="facts" id="facts"></dl></section>
+ <div class="col">
+  <section class="about" id="about" aria-labelledby="h-about"><h2 id="h-about">關於我</h2><div id="intro"></div><dl class="facts" id="facts"></dl></section>
+  <div id="cats"></div>
  </div>
- <section class="board" aria-labelledby="h-board"><h2 id="h-board">公佈欄 <small id="bcount"></small></h2><div id="posts"></div></section>
+ <aside class="board" aria-labelledby="h-board"><h2 id="h-board">公佈欄 <small id="bcount"></small></h2><div id="posts"></div></aside>
 </main>
 
 <footer><div class="wrap"><span id="upd"></span><a href="admin.html">管理後台</a></div></footer>
 
 <script>
-const DEFAULT={"version": 1, "site": {"title": "冰島旅遊規劃", "subtitle": "冰島自駕環島 · 12 天", "start": "2026-11-01", "end": "2026-11-12", "intro": "這裡是我們冰島自駕旅行的入口。每天的路線、車程與停留點都在「行程地圖」，四種走法放在「四方案比較」；出發前與路上的最新消息會貼在公佈欄。\n冬季路況變化快，每天出發前記得先看路況與天氣。"}, "facts": [{"id": "f1", "label": "日期", "value": "11/1（日）– 11/12（四）"}, {"id": "f2", "label": "交通", "value": "租車自駕，沿一號公路環島"}, {"id": "f3", "label": "進出機場", "value": "凱夫拉維克國際機場（KEF）"}, {"id": "f4", "label": "緊急電話", "value": "112"}], "groups": [{"id": "g1", "name": "冰島旅遊", "desc": "行程、路線與方案"}, {"id": "g2", "name": "實用連結", "desc": "出發前與路上必看的官方網站"}], "menu": [{"id": "m1", "icon": "🗺️", "title": "行程地圖", "desc": "每日路線、車程、停留點與路況，可線上編輯", "url": "IcelandTourEditor.html", "group": "g1"}, {"id": "m2", "icon": "🧭", "title": "四方案比較", "desc": "A1／B1／A2／B2 四種走法切換比較", "url": "plans.html", "group": "g1"}, {"id": "m3", "icon": "🚧", "title": "即時路況", "desc": "冰島公路局官方路況地圖（umferdin.is）", "url": "https://umferdin.is/en", "group": "g2"}, {"id": "m4", "icon": "⛅", "title": "天氣預報", "desc": "冰島氣象局（vedur.is）", "url": "https://en.vedur.is/", "group": "g2"}, {"id": "m5", "icon": "🌌", "title": "極光預報", "desc": "冰島氣象局的雲量與極光指數", "url": "https://en.vedur.is/weather/forecasts/aurora/", "group": "g2"}, {"id": "m6", "icon": "🆘", "title": "安全旅遊", "desc": "Safetravel 官方警報與行程登記", "url": "https://safetravel.is/", "group": "g2"}], "posts": [{"id": "p1", "date": "2026-12-05", "pinned": true, "title": "首頁上線了", "body": "網站多了首頁：選單依分類排列，可以到行程地圖、四方案比較與各種實用連結。\n公佈欄、選單與分類由管理員在後台（頁面最下方的「管理後台」）維護。"}]};
+const DEFAULT={"version": 2, "site": {"title": "Daming 的網站", "name": "Daming", "tagline": "記錄旅行規劃，也放一些自己做的小工具。", "avatar": "", "intro": "嗨，歡迎來到我的個人網站。這裡收集了我做的各種網頁功能，依分類整理在下方；旅行規劃是其中一類，每個地區有自己的行程地圖與相關連結。\n最新消息會貼在公佈欄。"}, "facts": [], "links": [], "groups": [{"id": "g1", "name": "旅行", "desc": "各地的行程規劃與實用資訊"}, {"id": "g2", "parent": "g1", "name": "冰島", "desc": "冬季自駕環島 12 天 · 沿一號公路 · KEF 進出", "start": "2026-11-01", "end": "2026-11-12", "route": "data/itinerary.json"}], "menu": [{"id": "m1", "group": "g2", "icon": "🗺️", "title": "行程地圖", "desc": "每日路線、車程、停留點與路況，可線上編輯", "url": "IcelandTourEditor.html"}, {"id": "m2", "group": "g2", "icon": "🧭", "title": "四方案比較", "desc": "A1／B1／A2／B2 四種走法切換比較", "url": "plans.html"}, {"id": "m3", "group": "g2", "icon": "🚧", "title": "即時路況", "desc": "冰島公路局官方路況地圖（umferdin.is）", "url": "https://umferdin.is/en"}, {"id": "m4", "group": "g2", "icon": "⛅", "title": "天氣預報", "desc": "冰島氣象局（vedur.is）", "url": "https://en.vedur.is/"}, {"id": "m5", "group": "g2", "icon": "🌌", "title": "極光預報", "desc": "冰島氣象局的雲量與極光指數", "url": "https://en.vedur.is/weather/forecasts/aurora/"}, {"id": "m6", "group": "g2", "icon": "🆘", "title": "安全旅遊", "desc": "Safetravel 官方警報與行程登記", "url": "https://safetravel.is/"}], "posts": [{"id": "p1", "date": "2026-12-05", "pinned": true, "title": "網站改版", "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"}]};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const GH=(()=>{const h=location.hostname,p=location.pathname.split('/').filter(Boolean);
- return h.endsWith('.github.io')&&p.length?{o:h.split('.')[0],r:p[0]}:{o:'damingsai-ai',r:'iceland-trip'}})();
+ return h.endsWith('.github.io')&&p.length?{o:h.split('.')[0],r:p[0]}:null})();
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('逾時'),ms))]);
-// 先讀 GitHub 上最新的檔案（公告更新後馬上看得到），失敗再讀網站上的檔案
+// fresh：先讀 GitHub 上最新的檔案（公告更新後馬上看得到），失敗再讀網站上的檔案
 async function getJSON(path,fresh){
- const tries=[()=>fetch(path+'?t='+Date.now(),{cache:'no-store'})];
- const api=()=>fetch(`https://api.github.com/repos/${GH.o}/${GH.r}/contents/${path}?ref=main`,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});
- fresh?tries.unshift(api):tries.push(api);
+ const site=()=>fetch(path+'?t='+Date.now(),{cache:'no-store'});
+ const tries=[site];
+ if(GH){const api=()=>fetch(`https://api.github.com/repos/${GH.o}/${GH.r}/contents/${path}?ref=main`,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});fresh?tries.unshift(api):tries.push(api)}
  for(const t of tries){try{const r=await tmo(t(),8000);if(r.ok)return await r.json()}catch(e){}}
  return null}
 const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)）」』。，、]/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
@@ -128,66 +134,75 @@ const safeUrl=u=>{u=String(u||'').trim();return /^(javascript|data|vbscript):/i.
 const isExt=u=>/^https?:\/\//i.test(u)&&!u.startsWith(location.origin);
 const day0=s=>{const m=String(s||'').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const now=new Date(),TODAY=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+
+// 出發倒數與日期
+function whenHtml(g){const a=day0(g.start),b=day0(g.end);if(!a)return'';
+ const dd=Math.round((a-TODAY)/864e5),len=b?Math.round((b-a)/864e5)+1:0;let c;
+ if(dd>0)c=`距離出發 <b>${dd}</b> 天`;else if(b&&TODAY<=b)c=`旅程第 <b>${1-dd}</b> 天`;else if(!b&&dd===0)c='今天出發';else c='已結束';
+ return`<div class="when"><span class="chip">${c}</span><span class="dates">${a.getFullYear()} 年 ${md(a)}${b?' – '+md(b):''}${len?`・${len} 天`:''}</span></div>`}
+const card=m=>{const u=safeUrl(m.url),x=isExt(u);
+ return`<a class="card" href="${esc(u)}"${x?' target="_blank" rel="noopener"':''}><span class="ic" aria-hidden="true">${esc(m.icon||'•')}</span><b>${esc(m.title)}${x?'<span class="ext">↗</span>':''}</b><span>${esc(m.desc||'')}</span></a>`};
 
 function render(D){
- const S=D.site||{};
- document.title=S.title||'冰島旅遊';
- $('#ttl').textContent=S.title||'';$('#sub').textContent=S.subtitle||'';
- // 出發倒數
- const a=day0(S.start),b=day0(S.end),now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- const cd=$('#cd');cd.hidden=!a;
- if(a){const dd=Math.round((a-t)/864e5),len=b?Math.round((b-a)/864e5)+1:0;
-  if(dd>0)cd.innerHTML=`距離出發還有 <b>${dd}</b> 天`;
-  else if(b&&t<=b)cd.innerHTML=`旅程第 <b>${1-dd}</b> 天<span>／共 ${len} 天</span>`;
-  else if(!b&&dd===0)cd.innerHTML='今天出發';
-  else cd.innerHTML='旅程已結束';
-  $('#dates').textContent=`${a.getFullYear()} 年 ${md(a)}${b?' – '+md(b):''}${len?`・${len} 天`:''}`}
- else $('#dates').textContent='';
- // 選單
- // 選單：依分類分區，沒有分類的放在最後「其他」
- const vis=(D.menu||[]).filter(m=>!m.hidden&&m.title),groups=(D.groups||[]).filter(g=>g.name),known=new Set(groups.map(g=>g.id));
- const card=m=>{const u=safeUrl(m.url),x=isExt(u);
-  return`<a class="card" href="${esc(u)}"${x?' target="_blank" rel="noopener"':''}><span class="ic" aria-hidden="true">${esc(m.icon||'•')}</span><b>${esc(m.title)}${x?'<span class="ext">↗</span>':''}</b><span>${esc(m.desc||'')}</span></a>`};
- const secs=[...groups.map(g=>({g,items:vis.filter(m=>m.group===g.id)})),{g:{name:groups.length?'其他':'選單'},items:vis.filter(m=>!known.has(m.group))}].filter(s=>s.items.length);
- $('#menu').innerHTML=secs.length?secs.map(s=>`<div class="grp"><h2>${esc(s.g.name)}${s.g.desc?` <small>${esc(s.g.desc)}</small>`:''}</h2><nav class="menu" aria-label="${esc(s.g.name)}">${s.items.map(card).join('')}</nav></div>`).join('')
-  :'<h2>選單</h2><p class="empty">目前沒有選單項目。</p>';
- // 介紹
- $('#intro').innerHTML=String(S.intro||'').split(/\n+/).filter(x=>x.trim()).map(p=>`<p>${linkify(p)}</p>`).join('');
+ const S=D.site||{},name=S.name||S.title||'';
+ document.title=S.title||name||'個人網站';
+ // 個人介紹
+ $('#name').textContent=name;$('#tag').textContent=S.tagline||S.subtitle||'';
+ const av=String(S.avatar||'').trim(),isImg=/^(https?:\/\/|\.{0,2}\/|[\w-]+\/)[^\s]*\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(av)||/^https?:\/\//i.test(av);
+ $('#av').innerHTML=isImg?`<img src="${esc(av)}" alt="">`:esc(av||[...name][0]||'🙂');
+ const links=(D.links||[]).filter(l=>l.label&&l.url);
+ $('#links').innerHTML=links.map(l=>{const u=safeUrl(l.url),x=isExt(u);return`<a href="${esc(u)}"${x?' target="_blank" rel="noopener"':''}>${esc(l.label)}</a>`}).join('');
+ $('#links').hidden=!links.length;
+ // 關於我
+ const paras=String(S.intro||'').split(/\n+/).filter(x=>x.trim());
+ $('#intro').innerHTML=paras.map(p=>`<p>${linkify(p)}</p>`).join('');
  const facts=(D.facts||[]).filter(f=>f.label||f.value);
  $('#facts').innerHTML=facts.map(f=>`<div><dt>${esc(f.label)}</dt><dd>${linkify(f.value)}</dd></div>`).join('');
- $('#facts').hidden=!facts.length;
+ $('#facts').hidden=!facts.length;$('#about').hidden=!paras.length&&!facts.length;
+ // 功能分類：大分類 → 直屬功能 → 子分類區塊
+ const vis=(D.menu||[]).filter(m=>!m.hidden&&m.title),G=(D.groups||[]).filter(g=>g.name&&!g.hidden);
+ const ids=new Set(G.map(g=>g.id)),tops=G.filter(g=>!g.parent||!ids.has(g.parent));
+ const kids=t=>G.filter(g=>g.parent===t.id),its=g=>vis.filter(m=>m.group===g.id);
+ let html=tops.map(t=>{const own=its(t),subs=kids(t).filter(k=>its(k).length);if(!own.length&&!subs.length)return'';
+  return`<section class="cat" aria-label="${esc(t.name)}"><h2>${esc(t.name)}${t.desc?` <small>${esc(t.desc)}</small>`:''}</h2>
+   ${own.length?`<nav class="menu">${own.map(card).join('')}</nav>`:''}
+   ${subs.map(k=>`<div class="region"><div class="rh"><div><h3>${esc(k.name)}</h3>${k.desc?`<p class="rdesc">${esc(k.desc)}</p>`:''}${whenHtml(k)}</div>${k.route?`<svg class="mini" data-route="${esc(k.route)}" viewBox="0 0 160 100" role="img" aria-label="${esc(k.name)}路線示意" hidden></svg>`:''}</div>
+    <nav class="menu" aria-label="${esc(k.name)}">${its(k).map(card).join('')}</nav></div>`).join('')}</section>`}).join('');
+ const loose=vis.filter(m=>!ids.has(m.group));
+ if(loose.length)html+=`<section class="cat" aria-label="其他"><h2>${tops.length?'其他':'功能'}</h2><nav class="menu">${loose.map(card).join('')}</nav></section>`;
+ $('#cats').innerHTML=html||'<h2>功能</h2><p class="empty">目前沒有功能項目。</p>';
+ document.querySelectorAll('svg[data-route]').forEach(drawRoute);
  // 公佈欄：置頂在前，其餘依日期由新到舊
  const posts=(D.posts||[]).map((p,i)=>({...p,_i:i})).filter(p=>!p.hidden&&(p.title||p.body)).sort((x,y)=>(!!y.pinned-!!x.pinned)||String(y.date||'').localeCompare(String(x.date||''))||y._i-x._i);
- const LIMIT=5,showAll=render.all;
- const fresh=p=>{const d=day0(p.date);return d&&(t-d)/864e5<=3&&(t-d)>=0};
+ const LIMIT=5,all=render.all,fresh=p=>{const d=day0(p.date);return d&&(TODAY-d)/864e5<=3&&TODAY>=d};
  $('#bcount').textContent=posts.length?`${posts.length} 則`:'';
- $('#posts').innerHTML=posts.length?(showAll?posts:posts.slice(0,LIMIT)).map(p=>`<article class="post"><h3>${esc(p.title||'（無標題）')}</h3>
+ $('#posts').innerHTML=posts.length?(all?posts:posts.slice(0,LIMIT)).map(p=>`<article class="post"><h3>${esc(p.title||'（無標題）')}</h3>
   <div class="meta">${p.pinned?'<span class="pin">置頂</span>':''}${p.date?`<time datetime="${esc(p.date)}">${esc(p.date.replace(/-/g,'/'))}</time>`:''}${fresh(p)?'<span class="new">NEW</span>':''}${p.author?`<span>${esc(p.author)}</span>`:''}</div>
-  ${p.body?`<p>${linkify(p.body)}</p>`:''}</article>`).join('')+(posts.length>LIMIT&&!showAll?`<button class="more" id="more">顯示更早的公告（${posts.length-LIMIT}）</button>`:'')
+  ${p.body?`<p>${linkify(p.body)}</p>`:''}</article>`).join('')+(posts.length>LIMIT&&!all?`<button class="more" id="more">顯示更早的公告（${posts.length-LIMIT}）</button>`:'')
   :'<p class="empty">目前沒有公告。</p>';
  const mb=$('#more');if(mb)mb.onclick=()=>{render.all=true;render(D)};
  $('#upd').textContent=D.updated?`最後更新：${new Date(D.updated).toLocaleString('zh-TW',{hour12:false})}${D.by?'・'+D.by:''}`:'';
 }
-// 用行程資料庫畫出實際走過的路線縮圖
-function drawRoute(T){
+// 用行程資料畫出路線縮圖（離大部分點太遠的座標會略過）
+const ROUTES={};
+async function drawRoute(svg){
+ const path=svg.dataset.route,T=await(ROUTES[path]??=getJSON(path,false));if(!T||!svg.isConnected)return;
  const pts=[],nights=[];
- (T?.days||[]).forEach(d=>{let last=null;(d.items||[]).forEach(it=>{const s=T.spots?.[it.spot];
-  if(s&&isFinite(s.lat)&&isFinite(s.lng)&&s.lat>62.5&&s.lat<67.5&&s.lng>-25.5&&s.lng<-12.5){pts.push([s.lng,s.lat]);last=[s.lng,s.lat]}});if(last)nights.push(last)});
+ (T.days||[]).forEach(d=>{let last=null;(d.items||[]).forEach(it=>{const s=T.spots?.[it.spot];if(s&&isFinite(s.lat)&&isFinite(s.lng)){pts.push([s.lng,s.lat]);last=pts.length-1}});if(last!=null)nights.push(last)});
  if(pts.length<2)return;
- const k=Math.cos(65*Math.PI/180),xs=pts.map(p=>p[0]*k),ys=pts.map(p=>-p[1]);
- const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),W=400,H=250,P=12;
- const s=Math.min((W-2*P)/(x1-x0||1),(H-2*P)/(y1-y0||1)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
- const f=p=>[(p[0]*k-x0)*s+ox,(-p[1]-y0)*s+oy].map(v=>v.toFixed(1)).join(',');
- const st=f(pts[0]).split(',');
- $('#route').innerHTML=`<polyline points="${pts.map(f).join(' ')}" fill="none" stroke="var(--route)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`+
-  nights.map(p=>{const q=f(p).split(',');return`<circle cx="${q[0]}" cy="${q[1]}" r="2.6" fill="var(--hero)" stroke="var(--route)" stroke-width="1.4"/>`}).join('')+
-  `<circle cx="${st[0]}" cy="${st[1]}" r="4.5" fill="var(--route)"/>`;
- const n=(T.days||[]).reduce((a,d)=>a+(d.items||[]).length,0);
- $('#rcap').textContent=`實際路線 · ${(T.days||[]).length} 天 · ${n} 個停留點`;$('#rf').hidden=false;
-}
-render(LS.get('site')||DEFAULT);
-getJSON('data/site.json',true).then(D=>{if(D){LS.set('site',D);render(D)}});
-getJSON('data/itinerary.json',false).then(T=>{if(T)drawRoute(T)});
+ const med=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]},mx=med(pts.map(p=>p[0])),my=med(pts.map(p=>p[1]));
+ const ok=pts.map(p=>Math.abs(p[1]-my)<8&&Math.abs(p[0]-mx)<15),P=pts.filter((p,i)=>ok[i]);if(P.length<2)return;
+ const k=Math.cos(my*Math.PI/180),xs=P.map(p=>p[0]*k),ys=P.map(p=>-p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),W=160,H=100,M=6;
+ const s=Math.min((W-2*M)/(x1-x0||1),(H-2*M)/(y1-y0||1)),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+ const f=p=>[((p[0]*k-x0)*s+ox).toFixed(1),((-p[1]-y0)*s+oy).toFixed(1)];
+ svg.innerHTML=`<polyline points="${P.map(p=>f(p).join(',')).join(' ')}" fill="none" stroke="var(--route)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`+
+  nights.filter(i=>ok[i]).map(i=>{const q=f(pts[i]);return`<circle cx="${q[0]}" cy="${q[1]}" r="2" fill="var(--tint)" stroke="var(--route)" stroke-width="1.1"/>`}).join('')+
+  (ok[0]?(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.4" fill="var(--route)"/>`)(f(pts[0])):'');
+ svg.hidden=false}
+render(LS.get('site2')||DEFAULT);
+getJSON('data/site.json',true).then(D=>{if(D){LS.set('site2',D);render(D)}});
 </script>
 </body>
 </html>
