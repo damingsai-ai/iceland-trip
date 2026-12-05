@@ -7,46 +7,208 @@
      "courts": 6,
      "players": [
       {
-       "id": "gg1ooc",
-       "name": "大名",
-       "lv": 2,
+       "id": "34baqx",
+       "name": "中山哈蘭德",
+       "lv": 1,
        "type": "季打"
       },
       {
-       "id": "d645fw",
-       "name": "順子",
-       "lv": 2,
+       "id": "qpxoxj",
+       "name": "阿魯",
+       "lv": 1,
        "type": "季打"
       },
       {
-       "id": "8rha4c",
+       "id": "9thg30",
+       "name": "Neil",
+       "lv": 1,
+       "type": "季打"
+      },
+      {
+       "id": "uudq0w",
        "name": "胖虎",
        "lv": 1,
        "type": "季打"
       },
       {
-       "id": "y8xlip",
-       "name": "木瓜",
+       "id": "ig5udb",
+       "name": "順",
        "lv": 2,
        "type": "季打"
       },
       {
-       "id": "l2v2yv",
-       "name": "老高",
-       "lv": 3,
+       "id": "wf7nhk",
+       "name": "Justin",
+       "lv": 2,
        "type": "季打"
       },
       {
-       "id": "617wh2",
+       "id": "uyi8lp",
        "name": "天天",
        "lv": 2,
        "type": "季打"
       },
       {
-       "id": "3vzvow",
+       "id": "jj6qjw",
+       "name": "大名",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "4v0qoq",
        "name": "Kevin",
        "lv": 2,
        "type": "季打"
+      },
+      {
+       "id": "690dym",
+       "name": "阿彭",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "dr1yi1",
+       "name": "水鴻",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "me957q",
+       "name": "漢宇",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "nhi20a",
+       "name": "kin",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "g682g2",
+       "name": "吉偉",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "9aa48d",
+       "name": "桓栮",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "u8vmfu",
+       "name": "木瓜",
+       "lv": 2,
+       "type": "季打"
+      },
+      {
+       "id": "k2tmur",
+       "name": "峰峰",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "yfghvy",
+       "name": "Allen",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "9bixkb",
+       "name": "YELLOW",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "49a7ik",
+       "name": "肯吉",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "0ayx0v",
+       "name": "Harry",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "jsjp7s",
+       "name": "小范",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "gx8lyq",
+       "name": "小柏",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "kywpi2",
+       "name": "老高",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "q1b36d",
+       "name": "發發",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "fi5i02",
+       "name": "Po Hsun",
+       "lv": 3,
+       "type": "季打"
+      },
+      {
+       "id": "50sb6p",
+       "name": "長峰",
+       "lv": 1,
+       "type": "臨打"
+      },
+      {
+       "id": "brf6e9",
+       "name": "Ben",
+       "lv": 2,
+       "type": "臨打"
+      },
+      {
+       "id": "b0gp9b",
+       "name": "詹胖",
+       "lv": 3,
+       "type": "臨打"
+      },
+      {
+       "id": "djwkat",
+       "name": "Mac",
+       "lv": 3,
+       "type": "臨打"
+      },
+      {
+       "id": "4vluto",
+       "name": "小瑋",
+       "lv": 3,
+       "type": "臨打"
+      },
+      {
+       "id": "72zoji",
+       "name": "吉軒",
+       "lv": 2,
+       "type": "臨打"
+      },
+      {
+       "id": "h5st3z",
+       "name": "艾瑞克",
+       "lv": 2,
+       "type": "臨打"
+      },
+      {
+       "id": "5yqznp",
+       "name": "子鏞",
+       "lv": 3,
+       "type": "臨打"
       }
      ],
      "pid": "gkalw87v",
@@ -58,7 +220,7 @@
       },
       {
        "n": "第二級",
-       "c": "#eab308"
+       "c": "#fefb41"
       },
       {
        "n": "第三級",
@@ -123,9 +285,9 @@
      ]
     }
    },
-   "updated": "2026-12-05T08:41:21.444Z"
+   "updated": "2026-12-05T08:55:21.533Z"
   }
  },
- "updated": "2026-12-05T08:41:21.444Z",
+ "updated": "2026-12-05T08:55:21.533Z",
  "by": "羽水"
 }
