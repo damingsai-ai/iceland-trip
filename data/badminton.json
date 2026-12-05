@@ -3,62 +3,62 @@
  "users": {
   "羽水": {
    "profiles": {
-    "預設": {
+    "週二南港運動中心": {
      "courts": 6,
      "players": [
       {
-       "id": "mmhxio",
+       "id": "gg1ooc",
        "name": "大名",
        "lv": 2,
        "type": "季打"
       },
       {
-       "id": "tirot4",
+       "id": "d645fw",
        "name": "順子",
        "lv": 2,
        "type": "季打"
       },
       {
-       "id": "zcbld9",
+       "id": "8rha4c",
        "name": "胖虎",
        "lv": 1,
        "type": "季打"
       },
       {
-       "id": "rm4d6h",
+       "id": "y8xlip",
        "name": "木瓜",
        "lv": 2,
        "type": "季打"
       },
       {
-       "id": "xhyw41",
+       "id": "l2v2yv",
        "name": "老高",
        "lv": 3,
        "type": "季打"
       },
       {
-       "id": "yfgx40",
+       "id": "617wh2",
        "name": "天天",
        "lv": 2,
        "type": "季打"
       },
       {
-       "id": "ca7syq",
+       "id": "3vzvow",
        "name": "Kevin",
        "lv": 2,
        "type": "季打"
       }
      ],
-     "pid": "t2ap002b",
-     "ord": 1796458946343,
+     "pid": "gkalw87v",
+     "ord": 1796459916962,
      "levels": [
       {
        "n": "第一級",
-       "c": "#d357fe"
+       "c": "#ef4444"
       },
       {
        "n": "第二級",
-       "c": "#f5ec00"
+       "c": "#eab308"
       },
       {
        "n": "第三級",
@@ -67,6 +67,14 @@
       {
        "n": "第四級",
        "c": "#22c55e"
+      },
+      {
+       "n": "第五級",
+       "c": "#a855f7"
+      },
+      {
+       "n": "第六級",
+       "c": "#f97316"
       }
      ],
      "types": [
@@ -84,14 +92,14 @@
      "lay": {
       "cols": 3,
       "gap": 0,
-      "rtl": true,
+      "rtl": false,
       "vert": false
      }
     }
    },
-   "updated": "2026-12-05T08:37:32.660Z"
+   "updated": "2026-12-05T08:40:12.171Z"
   }
  },
- "updated": "2026-12-05T08:37:32.660Z",
+ "updated": "2026-12-05T08:40:12.171Z",
  "by": "羽水"
 }
