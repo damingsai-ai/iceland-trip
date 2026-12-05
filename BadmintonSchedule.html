@@ -115,14 +115,14 @@ function norm(){const p=P(),s=p.sess,seen=new Set();
  s.courts=s.courts.slice(0,p.courts).map(ok);while(s.courts.length<p.courts)s.courts.push([]);
  s.queue=s.queue.map(ok).filter(g=>g.length);
  s.courts.forEach((c,i)=>{if(cOff(i)&&c.length)s.courts[i]=[]});
- s.courts.forEach((c,i)=>{if(!c.length&&!cOff(i)){const k=s.queue.findIndex(g=>g.length===4);if(k>=0){s.courts[i]=s.queue.splice(k,1)[0];say(i)}}});{const inQ=new Set(s.queue.flat());s.groups=(s.groups||[]).map(g=>g.filter(id=>pl(id)&&!inQ.has(id))).filter(g=>g.length>1&&g.some(id=>s.courts.some(c=>c.includes(id))))}
+ {const inQ=new Set(s.queue.flat());s.groups=(s.groups||[]).map(g=>g.filter(id=>pl(id)&&!inQ.has(id))).filter(g=>g.length>1&&g.some(id=>s.courts.some(c=>c.includes(id))))}
 }
 const cName=i=>{const c=P().cset&&P().cset[i];return (c&&c.n)||String(i+1)};
 const cOff=i=>!!(P().cset&&P().cset[i]&&P().cset[i].off);
 const cSet=()=>{const p=P();p.cset=p.cset||[];while(p.cset.length<p.courts)p.cset.push({n:String(p.cset.length+1),off:false});return p.cset};
 function pool(){const s=P().sess,u=new Set([...s.courts.flat(),...s.queue.flat()]);return P().players.filter(x=>!u.has(x.id))}
 function chip(x,extra='',act='',cls=''){const l=LVL()[x.lv]||LVL()[0],t=TYL().find(t=>t.n===x.type)||{s:'',b:'solid'},fg=ink(l.c),bd=t.b==='none'?'solid transparent':`${t.b} ${fg}`;return `<button class="chip ${cls}" ${act} style="background:${l.c};color:${fg};border:4px ${bd}">${esc(x.name)}</button>`}
-function say(i,f){if(!window.speechSynthesis||(!f&&S.voice===false))return;const c=P().sess.courts[i];if(!c||!c.length)return;try{if(f)speechSynthesis.cancel();const cn=cName(i),u=new SpeechSynthesisUtterance(`${/^\d+$/.test(cn)?'第'+cn:cn}場，${c.map(id=>pl(id).name).join('，')}，請上場`);u.lang='zh-TW';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function say(i,f){if(!window.speechSynthesis||(!f&&S.voice===false))return;const c=P().sess.courts[i];if(!c||!c.length)return;try{if(f)speechSynthesis.cancel();const cn=cName(i),u=new SpeechSynthesisUtterance(`${/^\d+$/.test(cn)?'第'+cn:cn}場，${c.map(id=>pl(id).name).join('，')}，${c.length<4?'缺'+(4-c.length):'請上場'}`);u.lang='zh-TW';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 function render(){document.querySelector('.tabs').style.display=mode?'':'none';if(!mode){document.getElementById('pn').textContent='登入';document.getElementById('app').innerHTML=authView();uSv();return}norm();save();
  document.getElementById('pn').textContent=S.cur+(mode==='guest'?'（訪客・不儲存）':'');
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
@@ -136,14 +136,14 @@ function play(){const p=P(),s=p.sess,pp=pool(),q=s.queue,sp=sel?pl(sel):null;
  s.courts.forEach((c,i)=>{const off=cOff(i),nm=cName(i),can=!off&&sp&&c.length<4,ai=ly.gap>0&&i%ly.cols===ly.gap?`margin-${ly.rtl?'right':'left'}:28px;`:'';
   if(off){h+=`<div class="box off" style="${ai}"><div class="bh" style="justify-content:center"><b class="cn"${nm.length>2?' style="font-size:22px"':''}>${esc(nm)}</b></div><div class="cnt" style="text-align:center">停用中</div></div>`;return}
   h+=`<div class="box ${c.length===4?'full':''} ${can?'tgt':''}" style="${ai}" ${can?`data-act="putc" data-i="${i}"`:''}>
-  <div class="bh ch"><span>${c.length?`<button class="btn sm" data-act="say" data-i="${i}">🔊 唱名</button>`:''}</span><span class="ct"><b class="cn"${nm.length>2?' style="font-size:22px"':''}>${esc(nm)}</b><br><span class="cnt">${c.length}/4</span></span><span>${c.length?`<button class="btn bad sm" data-act="down" data-i="${i}">下場</button>`:''}</span></div>
+  <div class="bh ch"><span>${c.length?`<button class="btn sm" data-act="say" data-i="${i}">🔊 唱名</button>`:''}</span><span class="ct"><b class="cn"${nm.length>2?' style="font-size:22px"':''}>${esc(nm)}</b><br><span class="cnt">${c.length}/4${c.length&&c.length<4?'・缺'+(4-c.length):''}</span></span><span>${c.length?`<button class="btn bad sm" data-act="down" data-i="${i}">下場</button>`:`<button class="btn pri sm" data-act="fill" data-i="${i}" ${s.queue.length?'':'disabled'}>上場</button>`}</span></div>
   <div class="court ${ly.vert?'v':''}">${[0,1,2,3].map(k=>`<div class="slot">${c[k]?chip(pl(c[k]),'',`data-act="resv" data-id="${c[k]}"`,(s.groups||[]).some(g=>g.includes(c[k]))||(gm&&gm.includes(c[k]))?'rv':''):'<div class="e"></div>'}</div>`).join('')}</div></div>`});
  h+=`</div><h2>排隊區</h2><div class="grid">`;
  [...q,[]].forEach((g,i)=>{const can=sp&&g.length<4;
   h+=`<div class="box ${g.length===4?'full':''} ${can?'tgt':''}" style="min-height:110px" ${can?`data-act="putq" data-i="${i}"`:''}>
   <div class="bh"><span>順位 ${i+1} 區 <span class="cnt">${g.length}/4${g.length===4?'・滿':''}</span></span></div>
   <div class="chips">${g.map(id=>chip(pl(id),'',`data-act="outq" data-id="${id}"`,'q')).join('')||'<span class="cnt">點選球員後加入</span>'}</div></div>`});
- h+=`</div><div class="cnt" style="margin-top:4px">點排隊區的球員可退回待排區；順位一區滿 4 人且有空場時會自動上場。<br>點「預約同組」→ 一次點選同組的人（最多 4 位，場上、待排區都可以）→ 完成。場上的人下場後，這組會一起自動排入等待區。${(s.groups||[]).map((g,k)=>`<br>⏳ ${g.map(x=>esc(pl(x).name)).join('、')} <button class="btn sm" data-act="cr" data-i="${k}">取消</button>`).join('')}</div>
+ h+=`</div><div class="cnt" style="margin-top:4px">點排隊區的球員可退回待排區；場地按「下場」後，順位一區會依序自動上場，不用等滿 4 人，人數不足會唱名「缺幾人」；本來就空著的場地不會自動抓人，要按該場地的「上場」才會依順位放人。<br>點「預約同組」→ 一次點選同組的人（最多 4 位，場上、待排區都可以）→ 完成。場上的人下場後，這組會一起自動排入等待區。${(s.groups||[]).map((g,k)=>`<br>⏳ ${g.map(x=>esc(pl(x).name)).join('、')} <button class="btn sm" data-act="cr" data-i="${k}">取消</button>`).join('')}</div>
  <h2>待排區（${pp.length}） <button class="btn sm" data-act="rvon">預約同組</button></h2><div class="chips">${pp.map(x=>chip(x,'',`data-act="sel" data-id="${x.id}"`,sel===x.id?'sel':((s.groups||[]).some(g=>g.includes(x.id))||(gm&&gm.includes(x.id))?'rv':''))).join('')||'<span class="cnt">所有球員都已安排</span>'}</div>
  <div class="row" style="margin-top:16px"><button class="btn sm" data-act="reset">重設本次排打</button><label><input type="checkbox" data-act="voice" ${S.voice!==false?'checked':''}> 上場語音唱名</label></div>`;
  return h}
@@ -209,10 +209,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  else if(a==='cr')s.groups.splice(i,1);
  else if(a==='resv'){const ci=s.courts.findIndex(c=>c.includes(id));if(gm)gTog(id);else if(sel&&s.courts[ci].length<4){s.courts[ci].push(sel);sel=null;if(s.courts[ci].length===4)say(ci)}}
  else if(a==='say'){say(i,true);return}
+ else if(a==='fill'){if(s.queue.length&&!s.courts[i].length&&!cOff(i)){s.courts[i]=s.queue.shift();say(i)}}
  else if(a==='putc'&&!cOff(i)&&sel&&s.courts[i].length<4){s.courts[i].push(sel);sel=null;if(s.courts[i].length===4)say(i)}
  else if(a==='putq'&&sel){if(i>=s.queue.length)s.queue.push([]);if(s.queue[i].length<4){s.queue[i].push(sel);sel=null}}
  else if(a==='outq'){if(!gm)rm(id)}
- else if(a==='down'){const c=s.courts[i],gs=(s.groups||[]).filter(g=>g.some(x=>c.includes(x))),rn=gs.map(g=>g.map(x=>esc(pl(x).name)).join('、')).join('｜');return modal(`<b>${esc(cName(i))} 號場確定下場？</b><p>${c.map(x=>esc(pl(x).name)).join('、')}</p><div class="cnt">${gs.length?`預約：${rn} 下場後會一起自動排入等待區；其他人回到待排區。`:'下場後這 4 人回到待排區，順位一區將自動上場。'}</div>`,()=>{s.courts[i]=[];sel=null;norm();gs.forEach(g=>{s.groups=s.groups.filter(z=>z!==g);const ch=g.filter(x=>!s.queue.some(q=>q.includes(x))&&!s.courts.some(cc=>cc.includes(x)));if(ch.length){const q=s.queue.find(q=>q.length+ch.length<=4);if(q)q.push(...ch);else s.queue.push(ch)}});render()},'確認下場')}
+ else if(a==='down'){const c=s.courts[i],gs=(s.groups||[]).filter(g=>g.some(x=>c.includes(x))),rn=gs.map(g=>g.map(x=>esc(pl(x).name)).join('、')).join('｜');return modal(`<b>${esc(cName(i))} 號場確定下場？</b><p>${c.map(x=>esc(pl(x).name)).join('、')}</p><div class="cnt">${gs.length?`預約：${rn} 下場後會一起自動排入等待區；其他人回到待排區。`:'下場後這些人回到待排區，順位一區將自動上場。'}</div>`,()=>{s.courts[i]=[];sel=null;if(s.queue.length){s.courts[i]=s.queue.shift();say(i)}norm();gs.forEach(g=>{s.groups=s.groups.filter(z=>z!==g);const ch=g.filter(x=>!s.queue.some(q=>q.includes(x))&&!s.courts.some(cc=>cc.includes(x)));if(ch.length){const q=s.queue.find(q=>q.length+ch.length<=4);if(q)q.push(...ch);else s.queue.push(ch)}});render()},'確認下場')}
  else if(a==='reset')return modal('<b>重設本次排打？</b><p>所有球員會回到待排區。</p>',()=>{P().sess={courts:[],queue:[]};sel=null;render()},'重設');
  else if(a==='addl')P().levels.push({n:'新等級',c:'#64748b'});
  else if(a==='dell'){const ps=P();if(ps.levels.length>1){ps.levels.splice(i,1);ps.players.forEach(q=>{if(q.lv===i)q.lv=0;else if(q.lv>i)q.lv--})}}
