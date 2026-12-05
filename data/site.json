@@ -80,6 +80,13 @@
    "title": "安全旅遊",
    "desc": "Safetravel 官方警報與行程登記",
    "url": "https://safetravel.is/"
+  },
+  {
+   "id": "m3fuziw",
+   "icon": "🏸",
+   "group": "gwj02zt",
+   "title": "羽球排點網站",
+   "url": "BadmintonSchedule.html"
   }
  ],
  "posts": [
@@ -91,6 +98,6 @@
    "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"
   }
  ],
- "updated": "2026-12-05T06:00:11.701Z",
+ "updated": "2026-12-05T06:22:58.301Z",
  "by": "大名"
 }
