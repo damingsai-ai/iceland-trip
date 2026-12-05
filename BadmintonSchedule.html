@@ -64,9 +64,8 @@ const dirty=()=>mode==='user'&&JSON.stringify(cfgOf())!==BASE;
 /* 設定（名單、場地、等級…）存到網站；排打狀態（誰在場上）只存在這台裝置 */
 const save=()=>{if(mode==='user'){for(const n in S.profiles){const p=S.profiles[n];LS.set('bdsess:'+ME+':'+p.pid,p.sess)}LS.set('bdcur:'+ME,S.cur)}};
 function uSv(){const e=document.getElementById('sv');if(!e)return;e.innerHTML=mode==='user'?(BUSY?'<span class="cnt">儲存中…</span>':dirty()?'<span class="cnt">有未儲存的修改</span> <button class="btn pri sm" data-act="savecloud">💾 儲存</button>':'<span class="cnt">已儲存 ✓</span>')+(svm?' <span class="cnt">'+esc(svm)+'</span>':''):mode==='guest'?'<span class="cnt">訪客・不儲存</span>':''}
-async function login(pw,nm){let r;try{r=await fetch(WORKER_URL+'/check?role=admin',{method:'POST',headers:{'X-Trip-Password':pw}})}catch(e){throw '連不到編輯服務（Worker），請確認網路'}
- if(r.status===401)throw '密碼錯誤';const j=await r.json().catch(()=>({}));if(!r.ok)throw '編輯服務錯誤：'+(j.error||r.status);if(j.admin!==true)throw '這不是管理員密碼';
- PW=pw;ME=nm;LS.set('bdPw',pw);LS.set('bdName',nm)}
+const APP_PW='0000'; /* 暫時寫死；Worker 的 badminton 檔案也用同一組 */
+async function login(pw,nm){if(pw!==APP_PW)throw '密碼錯誤';PW=pw;ME=nm;LS.set('bdPw',pw);LS.set('bdName',nm)}
 async function getRemote(){const r=await wFetch('/data?file='+FILE);if(r.status===401){PW='';LS.del('bdPw');throw '密碼已變更，請重新登入'}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||('編輯服務錯誤 '+r.status);
  const data=j.content?JSON.parse(b64d(j.content)):null;
@@ -96,7 +95,7 @@ async function saveRemote(){if(!dirty()||BUSY)return;BUSY=true;svm='';uSv();
  BUSY=false;uSv()}
 function startGuest(){mode='guest';tab='play';sel=null;gm=null;S={cur:'預設',profiles:{'預設':{courts:4,players:[]}}};Object.values(S.profiles).forEach(fix);amsg='';render()}
 function leave(){const go=()=>{mode=null;amsg='';render()};if(dirty())return modal('<b>有未儲存的修改，確定離開？</b>',go,'離開');if(mode==='user'){PW='';LS.del('bdPw')}go()}
-const authView=()=>`<div class="pan" style="max-width:380px;margin:30px auto"><h2 style="margin-top:0">🏸 羽球排打系統</h2><div class="row"><input id="nm" placeholder="你的名字" value="${esc(ME)}" style="flex:1"></div><div class="row"><input id="pw" type="password" placeholder="管理員密碼" style="flex:1"></div><div class="row"><button class="btn pri" data-act="login">登入</button><button class="btn" data-act="guest">以訪客使用（不儲存）</button></div><div class="cnt">${esc(amsg)}</div><div class="cnt">登入後，設定紀錄依「名字」分開保存；按「儲存」才會寫入網站。</div></div>`;
+const authView=()=>`<div class="pan" style="max-width:380px;margin:30px auto"><h2 style="margin-top:0">🏸 羽球排打系統</h2><div class="row"><input id="nm" placeholder="你的名字" value="${esc(ME)}" style="flex:1"></div><div class="row"><input id="pw" type="password" placeholder="密碼" style="flex:1"></div><div class="row"><button class="btn pri" data-act="login">登入</button><button class="btn" data-act="guest">以訪客使用（不儲存）</button></div><div class="cnt">${esc(amsg)}</div><div class="cnt">登入後，設定紀錄依「名字」分開保存；按「儲存」才會寫入網站。</div></div>`;
 addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw')doLogin()});
 const P=()=>S.profiles[S.cur];
