@@ -122,7 +122,12 @@ const cOff=i=>!!(P().cset&&P().cset[i]&&P().cset[i].off);
 const cSet=()=>{const p=P();p.cset=p.cset||[];while(p.cset.length<p.courts)p.cset.push({n:String(p.cset.length+1),off:false});return p.cset};
 function pool(){const s=P().sess,u=new Set([...s.courts.flat(),...s.queue.flat()]);return P().players.filter(x=>!u.has(x.id))}
 function chip(x,extra='',act='',cls=''){const l=LVL()[x.lv]||LVL()[0],t=TYL().find(t=>t.n===x.type)||{s:'',b:'solid'},fg=ink(l.c),bd=t.b==='none'?'solid transparent':`${t.b} ${fg}`;return `<button class="chip ${cls}" ${act} style="background:${l.c};color:${fg};border:4px ${bd}">${esc(x.name)}</button>`}
-function say(i,f){if(!window.speechSynthesis||(!f&&S.voice===false))return;const c=P().sess.courts[i];if(!c||!c.length)return;try{if(f)speechSynthesis.cancel();const cn=cName(i),u=new SpeechSynthesisUtterance(`${/^\d+$/.test(cn)?'第'+cn:cn}場，${c.map(id=>pl(id).name).join('，')}，${c.length<4?'缺'+(4-c.length):'請上場'}`);u.lang='zh-TW';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+const zhVoices=()=>{try{return speechSynthesis.getVoices().filter(v=>/^(zh|yue|cmn)/i.test(v.lang))}catch(e){return[]}};
+const vKey=v=>v.name+'|'+v.lang;
+function vSet(u){const n=LS.get('bdVoice'),v=n&&zhVoices().find(x=>vKey(x)===n);if(v){u.voice=v;u.lang=v.lang}else u.lang='zh-TW';u.rate=LS.get('bdRate')||.9}
+function vTest(){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('第1場，大名，順子，木瓜，缺1');vSet(u);speechSynthesis.speak(u)}catch(e){}}
+try{if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{if(mode&&tab==='play')render()}}catch(e){}
+function say(i,f){if(!window.speechSynthesis||(!f&&S.voice===false))return;const c=P().sess.courts[i];if(!c||!c.length)return;try{if(f)speechSynthesis.cancel();const cn=cName(i),u=new SpeechSynthesisUtterance(`${/^\d+$/.test(cn)?'第'+cn:cn}場，${c.map(id=>pl(id).name).join('，')}，${c.length<4?'缺'+(4-c.length):'請上場'}`);vSet(u);speechSynthesis.speak(u)}catch(e){}}
 function render(){document.querySelector('.tabs').style.display=mode?'':'none';if(!mode){document.getElementById('pn').textContent='登入';document.getElementById('app').innerHTML=authView();uSv();return}norm();save();
  document.getElementById('pn').textContent=S.cur+(mode==='guest'?'（訪客・不儲存）':'');
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
@@ -145,7 +150,8 @@ function play(){const p=P(),s=p.sess,pp=pool(),q=s.queue,sp=sel?pl(sel):null;
   <div class="chips">${g.map(id=>chip(pl(id),'',`data-act="outq" data-id="${id}"`,'q')).join('')||'<span class="cnt">點選球員後加入</span>'}</div></div>`});
  h+=`</div><div class="cnt" style="margin-top:4px">點排隊區的球員可退回待排區；場地按「下場」後，順位一區會依序自動上場，不用等滿 4 人，人數不足會唱名「缺幾人」；本來就空著的場地不會自動抓人，要按該場地的「上場」才會依順位放人。<br>點「預約同組」→ 一次點選同組的人（最多 4 位，場上、待排區都可以）→ 完成。場上的人下場後，這組會一起自動排入等待區。${(s.groups||[]).map((g,k)=>`<br>⏳ ${g.map(x=>esc(pl(x).name)).join('、')} <button class="btn sm" data-act="cr" data-i="${k}">取消</button>`).join('')}</div>
  <h2>待排區（${pp.length}） <button class="btn sm" data-act="rvon">預約同組</button></h2><div class="chips">${pp.map(x=>chip(x,'',`data-act="sel" data-id="${x.id}"`,sel===x.id?'sel':((s.groups||[]).some(g=>g.includes(x.id))||(gm&&gm.includes(x.id))?'rv':''))).join('')||'<span class="cnt">所有球員都已安排</span>'}</div>
- <div class="row" style="margin-top:16px"><button class="btn sm" data-act="reset">重設本次排打</button><label><input type="checkbox" data-act="voice" ${S.voice!==false?'checked':''}> 上場語音唱名</label></div>`;
+ <div class="row" style="margin-top:16px"><button class="btn sm" data-act="reset">重設本次排打</button><label><input type="checkbox" data-act="voice" ${S.voice!==false?'checked':''}> 上場語音唱名</label></div>
+ <div class="row">${(()=>{const vs=zhVoices(),cur=LS.get('bdVoice')||'',rt=String(LS.get('bdRate')||.9);return `<label>人聲 <select data-act="vsel"><option value="">自動（預設）</option>${vs.map(v=>`<option value="${esc(vKey(v))}" ${vKey(v)===cur?'selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select></label><label>語速 <select data-act="vrate">${[['0.7','慢'],['0.9','正常'],['1.1','快']].map(([v,l])=>`<option value="${v}" ${v===rt?'selected':''}>${l}</option>`).join('')}</select></label><button class="btn sm" data-act="vtest">▶ 試聽</button>${vs.length?'':'<span class="cnt">這台裝置沒有可選的中文語音</span>'}`})()}</div>`;
  return h}
 function admin(){const p=P(),names=Object.keys(S.profiles);
  const lvOpt=v=>LVL().map((l,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(l.n)}</option>`).join('');
@@ -209,6 +215,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  else if(a==='cr')s.groups.splice(i,1);
  else if(a==='resv'){const ci=s.courts.findIndex(c=>c.includes(id));if(gm)gTog(id);else if(sel&&s.courts[ci].length<4){s.courts[ci].push(sel);sel=null;if(s.courts[ci].length===4)say(ci)}}
  else if(a==='say'){say(i,true);return}
+ else if(a==='vtest'){vTest();return}
  else if(a==='fill'){if(s.queue.length&&!s.courts[i].length&&!cOff(i)){s.courts[i]=s.queue.shift();say(i)}}
  else if(a==='putc'&&!cOff(i)&&sel&&s.courts[i].length<4){s.courts[i].push(sel);sel=null;if(s.courts[i].length===4)say(i)}
  else if(a==='putq'&&sel){if(i>=s.queue.length)s.queue.push([]);if(s.queue[i].length<4){s.queue[i].push(sel);sel=null}}
@@ -235,6 +242,8 @@ document.addEventListener('change',e=>{const t=e.target,a=t.dataset.act;if(!a)re
  else if(a==='coff'){const i=+t.dataset.i,off=!t.checked,cs=P().sess.courts[i]||[];
   if(off&&cs.length){modal(`<b>停用 ${esc(cName(i))} 號場？</b><p>場上的 ${cs.length} 位球員會回到待排區。</p>`,()=>{cSet()[i].off=true;render()},'停用');render();return}
   cSet()[i].off=off}
+ else if(a==='vsel'){LS.set('bdVoice',t.value);vTest()}
+ else if(a==='vrate'){LS.set('bdRate',+t.value);vTest()}
  else if(a==='voice'){S.voice=t.checked;if(t.checked)say(0,true)}
  else if(a==='cols')P().lay.cols=Math.max(1,Math.min(8,+t.value||1));
  else if(a==='gap')P().lay.gap=Math.max(0,+t.value||0);
