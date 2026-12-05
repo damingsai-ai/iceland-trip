@@ -64,8 +64,12 @@ const dirty=()=>mode==='user'&&JSON.stringify(cfgOf())!==BASE;
 /* 設定（名單、場地、等級…）存到網站；排打狀態（誰在場上）只存在這台裝置 */
 const save=()=>{if(mode==='user'){for(const n in S.profiles){const p=S.profiles[n];LS.set('bdsess:'+ME+':'+p.pid,p.sess)}LS.set('bdcur:'+ME,S.cur)}};
 function uSv(){const e=document.getElementById('sv');if(!e)return;e.innerHTML=mode==='user'?(BUSY?'<span class="cnt">儲存中…</span>':dirty()?'<span class="cnt">有未儲存的修改</span> <button class="btn pri sm" data-act="savecloud">💾 儲存</button>':'<span class="cnt">已儲存 ✓</span>')+(svm?' <span class="cnt">'+esc(svm)+'</span>':''):mode==='guest'?'<span class="cnt">訪客・不儲存</span>':''}
-const APP_PW='0000'; /* 暫時寫死；Worker 的 badminton 檔案也用同一組 */
-async function login(pw,nm){if(pw!==APP_PW)throw '密碼錯誤';PW=pw;ME=nm;LS.set('bdPw',pw);LS.set('bdName',nm)}
+async function login(pw,nm){let r;try{r=await fetch(WORKER_URL+'/check?file='+FILE,{method:'POST',headers:{'X-Trip-Password':pw}})}catch(e){throw '連不到編輯服務（Worker），請確認網路'}
+ if(r.status===401)throw '密碼錯誤';const j=await r.json().catch(()=>({}));
+ if(r.status===404)throw 'Worker 還沒更新（不認得 badminton 檔案）';
+ if(r.status===500)throw j.error||'Worker 還沒設定好';
+ if(!r.ok)throw '編輯服務錯誤：'+(j.error||r.status);
+ PW=pw;ME=nm;LS.set('bdPw',pw);LS.set('bdName',nm)}
 async function getRemote(){const r=await wFetch('/data?file='+FILE);if(r.status===401){PW='';LS.del('bdPw');throw '密碼已變更，請重新登入'}
  const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||('編輯服務錯誤 '+r.status);
  const data=j.content?JSON.parse(b64d(j.content)):null;
