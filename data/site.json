@@ -1,94 +1,78 @@
 {
- "version": 1,
+ "version": 2,
  "site": {
-  "title": "冰島旅遊規劃",
-  "subtitle": "冰島自駕環島 · 12 天",
-  "start": "2026-11-01",
-  "end": "2026-11-12",
-  "intro": "這裡是我們冰島自駕旅行的入口。每天的路線、車程與停留點都在「行程地圖」，四種走法放在「四方案比較」；出發前與路上的最新消息會貼在公佈欄。\n冬季路況變化快，每天出發前記得先看路況與天氣。"
+  "title": "Daming 的網站",
+  "name": "Daming",
+  "tagline": "記錄旅行規劃，也放一些自己做的小工具。",
+  "avatar": "",
+  "intro": "嗨，歡迎來到我的個人網站。這裡收集了我做的各種網頁功能，依分類整理在下方；旅行規劃是其中一類，每個地區有自己的行程地圖與相關連結。\n最新消息會貼在公佈欄。"
  },
- "facts": [
-  {
-   "id": "f1",
-   "label": "日期",
-   "value": "11/1（日）– 11/12（四）"
-  },
-  {
-   "id": "f2",
-   "label": "交通",
-   "value": "租車自駕，沿一號公路環島"
-  },
-  {
-   "id": "f3",
-   "label": "進出機場",
-   "value": "凱夫拉維克國際機場（KEF）"
-  },
-  {
-   "id": "f4",
-   "label": "緊急電話",
-   "value": "112"
-  }
- ],
+ "facts": [],
+ "links": [],
  "groups": [
   {
    "id": "g1",
-   "name": "冰島旅遊",
-   "desc": "行程、路線與方案"
+   "name": "旅行",
+   "desc": "各地的行程規劃與實用資訊"
   },
   {
    "id": "g2",
-   "name": "實用連結",
-   "desc": "出發前與路上必看的官方網站"
+   "parent": "g1",
+   "name": "冰島",
+   "desc": "冬季自駕環島 12 天 · 沿一號公路 · KEF 進出",
+   "start": "2026-11-01",
+   "end": "2026-11-12",
+   "route": "data/itinerary.json"
   }
  ],
  "menu": [
   {
    "id": "m1",
+   "group": "g2",
    "icon": "🗺️",
    "title": "行程地圖",
    "desc": "每日路線、車程、停留點與路況，可線上編輯",
-   "url": "IcelandTourEditor.html",
-   "group": "g1"
+   "url": "IcelandTourEditor.html"
   },
   {
    "id": "m2",
+   "group": "g2",
    "icon": "🧭",
    "title": "四方案比較",
    "desc": "A1／B1／A2／B2 四種走法切換比較",
-   "url": "plans.html",
-   "group": "g1"
+   "url": "plans.html"
   },
   {
    "id": "m3",
+   "group": "g2",
    "icon": "🚧",
    "title": "即時路況",
    "desc": "冰島公路局官方路況地圖（umferdin.is）",
-   "url": "https://umferdin.is/en",
-   "group": "g2"
+   "url": "https://umferdin.is/en"
   },
   {
    "id": "m4",
+   "group": "g2",
    "icon": "⛅",
    "title": "天氣預報",
    "desc": "冰島氣象局（vedur.is）",
-   "url": "https://en.vedur.is/",
-   "group": "g2"
+   "url": "https://en.vedur.is/"
   },
   {
    "id": "m5",
+   "group": "g2",
    "icon": "🌌",
    "title": "極光預報",
    "desc": "冰島氣象局的雲量與極光指數",
-   "url": "https://en.vedur.is/weather/forecasts/aurora/",
-   "group": "g2"
+   "url": "https://en.vedur.is/weather/forecasts/aurora/"
   },
   {
    "id": "m6",
+   "group": "g2",
    "icon": "🆘",
    "title": "安全旅遊",
    "desc": "Safetravel 官方警報與行程登記",
-   "url": "https://safetravel.is/",
-   "group": "g2"
+   "url": "https://safetravel.is/"
   }
  ],
  "posts": [
@@ -96,8 +80,8 @@
    "id": "p1",
    "date": "2026-12-05",
    "pinned": true,
-   "title": "首頁上線了",
-   "body": "網站多了首頁：選單依分類排列，可以到行程地圖、四方案比較與各種實用連結。\n公佈欄、選單與分類由管理員在後台（頁面最下方的「管理後台」）維護。"
+   "title": "網站改版",
+   "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"
   }
  ]
 }
