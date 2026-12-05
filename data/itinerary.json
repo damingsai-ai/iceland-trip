@@ -6,6 +6,11 @@
    "lat": 25.034216645172336,
    "lng": 121.56464566690299
   },
+  "111": {
+   "name": "111",
+   "lat": 66,
+   "lng": -21
+  },
   "kef": {
    "name": "KEF 機場（取車／還車）",
    "lat": 63.982742,
@@ -1829,10 +1834,17 @@
     {
      "id": "ifc3aypc",
      "spot": "keflavik-airport-kef"
+    },
+    {
+     "id": "iphi1wvv",
+     "spot": "111",
+     "title": "TEST",
+     "stay": "TEST",
+     "remind": "TEST"
     }
    ]
   }
  ],
- "updated": "2026-12-03T06:38:51.574Z",
- "by": "JC"
+ "updated": "2026-12-05T04:18:11.749Z",
+ "by": "大名"
 }
