@@ -150,7 +150,7 @@ function play(){const p=P(),s=p.sess,pp=pool(),q=s.queue,sp=sel?pl(sel):null;
   h+=`<div class="box ${g.length===4?'full':''} ${can?'tgt':''}" style="min-height:110px" ${can?`data-act="putq" data-i="${i}"`:''}>
   <div class="bh"><span>順位 ${i+1} 區 <span class="cnt">${g.length}/4${g.length===4?'・滿':''}</span></span></div>
   <div class="chips">${g.map(id=>chip(pl(id),'',`data-act="outq" data-id="${id}"`,'q')).join('')||'<span class="cnt">點選球員後加入</span>'}</div></div>`});
- h+=`</div><div class="cnt" style="margin-top:4px">點排隊區的球員可退回待排區；場地按「下場」後，順位一區會依序自動上場，不用等滿 4 人，人數不足會唱名「缺幾人」；本來就空著的場地不會自動抓人，要按該場地的「上場」才會依順位放人。<br>點「預約同組」→ 一次點選同組的人（最多 4 位，場上、待排區都可以）→ 完成。場上的人下場後，這組會一起自動排入等待區。${(s.groups||[]).map((g,k)=>`<br>⏳ ${g.map(x=>esc(pl(x).name)).join('、')} <button class="btn sm" data-act="cr" data-i="${k}">取消</button>`).join('')}</div>
+ h+=`</div><div class="cnt" style="margin-top:4px">點排隊區的球員可退回待排區；點場上的球員可以替換（他不在時換別人上去）或單獨讓他下場；場地按「下場」後，順位一區會依序自動上場，不用等滿 4 人，人數不足會唱名「缺幾人」；本來就空著的場地不會自動抓人，要按該場地的「上場」才會依順位放人。<br>點「預約同組」→ 一次點選同組的人（最多 4 位，場上、待排區都可以）→ 完成。場上的人下場後，這組會一起自動排入等待區。${(s.groups||[]).map((g,k)=>`<br>⏳ ${g.map(x=>esc(pl(x).name)).join('、')} <button class="btn sm" data-act="cr" data-i="${k}">取消</button>`).join('')}</div>
  <h2>待排區（${pp.length}） <button class="btn sm" data-act="rvon">預約同組</button></h2><div class="chips">${pp.map(x=>chip(x,'',`data-act="sel" data-id="${x.id}"`,sel===x.id?'sel':((s.groups||[]).some(g=>g.includes(x.id))||(gm&&gm.includes(x.id))?'rv':''))).join('')||'<span class="cnt">所有球員都已安排</span>'}</div>
  <div class="row" style="margin-top:16px"><button class="btn sm" data-act="reset">重設本次排打</button><label><input type="checkbox" data-act="voice" ${S.voice!==false?'checked':''}> 上場語音唱名</label></div>
  <div class="row">${(()=>{const vs=zhVoices(),cur=LS.get('bdVoice')||'',rt=String(LS.get('bdRate')||.9);return `<label>人聲 <select data-act="vsel"><option value="">自動（優先選高品質台灣語音）</option>${vs.map(v=>`<option value="${esc(vKey(v))}" ${vKey(v)===cur?'selected':''}>${vHQ(v)?'★ ':''}${esc(v.name)}（${esc(v.lang)}）</option>`).join('')}</select></label><label>語速 <select data-act="vrate">${[['0.7','慢'],['0.9','正常'],['1.1','快']].map(([v,l])=>`<option value="${v}" ${v===rt?'selected':''}>${l}</option>`).join('')}</select></label><button class="btn sm" data-act="vtest">▶ 試聽</button>${vs.length?'':'<span class="cnt">這台裝置沒有可選的中文語音</span>'}`})()}</div>`;
@@ -198,6 +198,22 @@ let gm=null;
 let gn='';
 const gTog=id=>{gn='';const k=gm.indexOf(id);if(k>=0){gm.splice(k,1);return}if((P().sess.groups||[]).some(g=>g.includes(id))){gn=`${pl(id).name} 已被預約，不能重複預約`;return}if(gm.length<4)gm.push(id);else gn='最多 4 位'};
 function gDone(){const s=P().sess,ids=gm;gm=null;if(!ids||ids.length<2)return;s.groups=s.groups||[];if(ids.some(x=>s.courts.some(c=>c.includes(x))))s.groups.push(ids);else{const g=s.queue.find(g=>g.length+ids.length<=4);if(g)g.push(...ids);else s.queue.push([...ids])}}
+let rp=null;
+function doRep(ci,id,r){const s=P().sess,c=s.courts[ci],k=c.indexOf(id);if(k<0)return;let z2=-1,done=false;
+ for(const g of s.queue){const j=g.indexOf(r);if(j>=0){g[j]=id;c[k]=r;done=true;break}}
+ if(!done)for(let z=0;z<s.courts.length&&!done;z++){const j=s.courts[z].indexOf(r);if(j>=0){s.courts[z][j]=id;c[k]=r;done=true;if(z!==ci)z2=z}}
+ if(!done)c[k]=r;
+ say(ci);if(z2>=0)say(z2)}
+function repShow(ci,id){const s=P().sess,x=pl(id);if(!x)return;
+ const sec=(t,arr)=>arr.length?`<div class="cnt" style="margin-top:10px">${t}</div><div class="chips">${arr.join('')}</div>`:'';
+ const ch=o=>chip(pl(o),'',`data-act="repdo" data-id="${o}"`);
+ const pp=pool().map(o=>ch(o.id));
+ const qs=s.queue.map((g,i)=>sec('順位 '+(i+1)+' 區（對方換到他的位置）',g.map(ch))).join('');
+ const os=s.courts.map((c,z)=>sec(esc(cName(z))+' 號場（對調）',c.filter(o=>o!==id).map(ch))).join('');
+ document.getElementById('mo').innerHTML=`<div class="ov"><div class="md" style="max-height:85vh;overflow:auto"><b>替換「${esc(x.name)}」（${esc(cName(ci))} 號場）</b><div class="cnt">他不在的話，選一位換上去：</div>`
+  +(sec('待排區',pp)+qs+os||'<div class="cnt" style="margin-top:10px">目前沒有其他人可以換</div>')
+  +`<div class="row"><button class="btn bad sm" data-act="repout">只讓他下場（空出位置）</button><button class="btn" data-act="repclose">取消</button></div></div></div>`;
+ rp={ci,id}}
 const rm=id=>{const s=P().sess;s.courts=s.courts.map(c=>c.filter(x=>x!==id));s.queue=s.queue.map(c=>c.filter(x=>x!==id))};
 function lvOf(t){t=t.trim();const n=parseInt(t);if(n>=1&&n<=LVL().length)return n-1;const i=LVL().findIndex(l=>l.n===t);return i<0?0:i}
 function newProf(copy){const n=document.getElementById('nn').value.trim();if(!n||S.profiles[n]){msg='請輸入不重複的名稱';return render()}
@@ -215,7 +231,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  else if(a==='rvon'){sel=null;gm=[];gn=''}
  else if(a==='gdone')gDone();
  else if(a==='cr')s.groups.splice(i,1);
- else if(a==='resv'){const ci=s.courts.findIndex(c=>c.includes(id));if(gm)gTog(id);else if(sel&&s.courts[ci].length<4){s.courts[ci].push(sel);sel=null;if(s.courts[ci].length===4)say(ci)}}
+ else if(a==='resv'){const ci=s.courts.findIndex(c=>c.includes(id));if(gm)gTog(id);else if(sel){if(s.courts[ci].length<4){s.courts[ci].push(sel);sel=null;if(s.courts[ci].length===4)say(ci)}else{const r=sel;sel=null;doRep(ci,id,r)}}else repShow(ci,id)}
+ else if(a==='repdo'&&rp){doRep(rp.ci,rp.id,id);rp=null;document.getElementById('mo').innerHTML=''}
+ else if(a==='repout'&&rp){const c=s.courts[rp.ci];c.splice(c.indexOf(rp.id),1);rp=null;document.getElementById('mo').innerHTML=''}
+ else if(a==='repclose'){rp=null;document.getElementById('mo').innerHTML=''}
  else if(a==='say'){say(i,true);return}
  else if(a==='vtest'){vTest();return}
  else if(a==='fill'){if(s.queue.length&&!s.courts[i].length&&!cOff(i)){s.courts[i]=s.queue.shift();say(i)}}
