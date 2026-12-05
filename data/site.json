@@ -35,56 +35,8 @@
  ],
  "menu": [
   {
-   "id": "m1",
-   "group": "g1",
-   "icon": "🗺️",
-   "title": "行程地圖",
-   "desc": "每日路線、車程、停留點與路況，可線上編輯",
-   "url": "IcelandTourEditor.html"
-  },
-  {
-   "id": "m2",
-   "group": "g1",
-   "icon": "🧭",
-   "title": "四方案比較",
-   "desc": "A1／B1／A2／B2 四種走法切換比較",
-   "url": "plans.html"
-  },
-  {
-   "id": "m3",
-   "group": "g1",
-   "icon": "🚧",
-   "title": "即時路況",
-   "desc": "冰島公路局官方路況地圖（umferdin.is）",
-   "url": "https://umferdin.is/en"
-  },
-  {
-   "id": "m4",
-   "group": "g1",
-   "icon": "⛅",
-   "title": "天氣預報",
-   "desc": "冰島氣象局（vedur.is）",
-   "url": "https://en.vedur.is/"
-  },
-  {
-   "id": "m5",
-   "group": "g1",
-   "icon": "🌌",
-   "title": "極光預報",
-   "desc": "冰島氣象局的雲量與極光指數",
-   "url": "https://en.vedur.is/weather/forecasts/aurora/"
-  },
-  {
-   "id": "m6",
-   "group": "g1",
-   "icon": "🆘",
-   "title": "安全旅遊",
-   "desc": "Safetravel 官方警報與行程登記",
-   "url": "https://safetravel.is/"
-  },
-  {
    "id": "mpb2npv",
-   "icon": "🇮🇸",
+   "icon": "🇮🇸🗺️",
    "group": "g28zubn",
    "title": "冰島行程地圖",
    "desc": "排點及地圖顯示行程",
@@ -96,6 +48,38 @@
    "group": "g28zubn",
    "title": "冰島四方案比較",
    "url": "plans.html"
+  },
+  {
+   "id": "mhu240i",
+   "icon": "🚧",
+   "group": "g28zubn",
+   "title": "即時路況",
+   "url": "https://umferdin.is/en",
+   "desc": "冰島公路局官方路況地圖（umferdin.is）"
+  },
+  {
+   "id": "mr4rcnl",
+   "icon": "⛅",
+   "group": "g28zubn",
+   "title": "天氣預報",
+   "desc": "冰島氣象局（vedur.is）",
+   "url": "https://en.vedur.is/"
+  },
+  {
+   "id": "md1dqb7",
+   "icon": "🌌",
+   "group": "g28zubn",
+   "title": "冰島極光預報",
+   "desc": "冰島氣象局的雲量與極光指數",
+   "url": "https://en.vedur.is/weather/forecasts/aurora/"
+  },
+  {
+   "id": "mgznrb9",
+   "icon": "🆘",
+   "group": "g28zubn",
+   "title": "安全旅遊",
+   "desc": "Safetravel 官方警報與行程登記",
+   "url": "https://safetravel.is/"
   }
  ],
  "posts": [
@@ -107,6 +91,6 @@
    "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"
   }
  ],
- "updated": "2026-12-05T05:54:55.916Z",
+ "updated": "2026-12-05T06:00:11.701Z",
  "by": "大名"
 }
