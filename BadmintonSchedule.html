@@ -20,12 +20,16 @@ h1{font-size:18px;margin:0}h2{font-size:15px;margin:16px 0 8px}
 .cnt{color:var(--mu);font-weight:400;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border-radius:8px;padding:6px 10px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;min-height:38px}
-.court{background:#1f8f55;border:3px solid #fff;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px;height:160px;margin-top:4px}
-.court.v{height:240px}
-.slot{display:flex;min-width:0;min-height:0}.court .slot .chip{width:100%;height:100%;cursor:pointer;white-space:nowrap;overflow:hidden;padding:2px 4px;font-size:clamp(13px,4vw,17px)}.slot .e{width:100%;border:2px dashed rgba(255,255,255,.55);border-radius:8px}
+.box{container-type:inline-size}
+.court{background:#1f8f55;border:3px solid #fff;border-radius:8px;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(40px,auto));gap:6px;padding:6px;margin-top:4px}
+@container (min-width:190px){.court{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px;height:160px}.court.v{height:240px}}
+.box.off{opacity:.5;min-height:0;background:repeating-linear-gradient(45deg,var(--card),var(--card) 8px,var(--bg) 8px,var(--bg) 16px)}
+.slot{display:flex;min-width:0;min-height:0}.court .slot .chip{width:100%;height:100%;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 4px;font-size:clamp(13px,4vw,17px)}.slot .e{width:100%;border:2px dashed rgba(255,255,255,.55);border-radius:8px}
 .chip.rv::before{content:"⏳"}.chip.rv{box-shadow:0 0 0 3px var(--ac)}
 .cg.rtl{direction:rtl}.cg>*{direction:ltr}
 .ch{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.ch>:first-child{justify-self:start}.ch>:last-child{justify-self:end}.ct{text-align:center;line-height:1.1}.cn{font-size:32px;font-weight:800}.ch .btn{padding:6px 8px;white-space:nowrap}
+.ct{grid-area:n}.ch>:first-child{grid-area:l}.ch>:last-child{grid-area:r}.ch{grid-template-areas:"l n r"}
+@container (max-width:189px){.ch{grid-template-columns:1fr 1fr;grid-template-areas:"n n" "l r"}.ch .btn{width:100%;padding:6px 2px;font-size:13px}.ch>:first-child,.ch>:last-child{justify-self:stretch}}
 .chip.sel{outline:3px solid var(--ac);outline-offset:2px}
 .box .chip{width:calc(50% - 3px);cursor:default}.box .chip.q{cursor:pointer}
 .hint{position:sticky;top:0;background:var(--ac);color:#fff;padding:8px 12px;border-radius:8px;margin:8px 0;z-index:5;display:flex;justify-content:space-between;align-items:center}
@@ -110,11 +114,15 @@ function norm(){const p=P(),s=p.sess,seen=new Set();
  const ok=a=>a.filter(id=>pl(id)&&!seen.has(id)&&seen.add(id));
  s.courts=s.courts.slice(0,p.courts).map(ok);while(s.courts.length<p.courts)s.courts.push([]);
  s.queue=s.queue.map(ok).filter(g=>g.length);
- s.courts.forEach((c,i)=>{if(!c.length){const k=s.queue.findIndex(g=>g.length===4);if(k>=0){s.courts[i]=s.queue.splice(k,1)[0];say(i)}}});{const inQ=new Set(s.queue.flat());s.groups=(s.groups||[]).map(g=>g.filter(id=>pl(id)&&!inQ.has(id))).filter(g=>g.length>1&&g.some(id=>s.courts.some(c=>c.includes(id))))}
+ s.courts.forEach((c,i)=>{if(cOff(i)&&c.length)s.courts[i]=[]});
+ s.courts.forEach((c,i)=>{if(!c.length&&!cOff(i)){const k=s.queue.findIndex(g=>g.length===4);if(k>=0){s.courts[i]=s.queue.splice(k,1)[0];say(i)}}});{const inQ=new Set(s.queue.flat());s.groups=(s.groups||[]).map(g=>g.filter(id=>pl(id)&&!inQ.has(id))).filter(g=>g.length>1&&g.some(id=>s.courts.some(c=>c.includes(id))))}
 }
+const cName=i=>{const c=P().cset&&P().cset[i];return (c&&c.n)||String(i+1)};
+const cOff=i=>!!(P().cset&&P().cset[i]&&P().cset[i].off);
+const cSet=()=>{const p=P();p.cset=p.cset||[];while(p.cset.length<p.courts)p.cset.push({n:String(p.cset.length+1),off:false});return p.cset};
 function pool(){const s=P().sess,u=new Set([...s.courts.flat(),...s.queue.flat()]);return P().players.filter(x=>!u.has(x.id))}
 function chip(x,extra='',act='',cls=''){const l=LVL()[x.lv]||LVL()[0],t=TYL().find(t=>t.n===x.type)||{s:'',b:'solid'},fg=ink(l.c),bd=t.b==='none'?'solid transparent':`${t.b} ${fg}`;return `<button class="chip ${cls}" ${act} style="background:${l.c};color:${fg};border:4px ${bd}">${esc(x.name)}</button>`}
-function say(i,f){if(!window.speechSynthesis||(!f&&S.voice===false))return;const c=P().sess.courts[i];if(!c||!c.length)return;try{if(f)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(`第${i+1}場，${c.map(id=>pl(id).name).join('，')}，請上場`);u.lang='zh-TW';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function say(i,f){if(!window.speechSynthesis||(!f&&S.voice===false))return;const c=P().sess.courts[i];if(!c||!c.length)return;try{if(f)speechSynthesis.cancel();const cn=cName(i),u=new SpeechSynthesisUtterance(`${/^\d+$/.test(cn)?'第'+cn:cn}場，${c.map(id=>pl(id).name).join('，')}，請上場`);u.lang='zh-TW';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 function render(){document.querySelector('.tabs').style.display=mode?'':'none';if(!mode){document.getElementById('pn').textContent='登入';document.getElementById('app').innerHTML=authView();uSv();return}norm();save();
  document.getElementById('pn').textContent=S.cur+(mode==='guest'?'（訪客・不儲存）':'');
  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
@@ -124,10 +132,11 @@ function play(){const p=P(),s=p.sess,pp=pool(),q=s.queue,sp=sel?pl(sel):null;
  if(gm)h+=`<div class="hint"><span>點選同組的人 ${gm.length}/4：${gm.map(x=>esc(pl(x).name)).join('、')}${gn?`<br>⚠ ${esc(gn)}`:''}</span><span><button class="btn sm" data-act="gdone">完成</button> <button class="btn sm" data-act="unsel">取消</button></span></div>`;
  else if(sp)h+=`<div class="hint"><span>已選「${esc(sp.name)}」，請點選下方場地或排隊區</span><button class="btn sm" data-act="unsel">取消</button></div>`;
  const ly=p.lay;
- h+=`<h2>場上（${p.courts} 面場地）</h2><div class="grid cg ${ly.rtl?'rtl':''}" style="grid-template-columns:repeat(${ly.cols},minmax(0,1fr))">`;
- s.courts.forEach((c,i)=>{const can=sp&&c.length<4,ai=ly.gap>0&&i%ly.cols===ly.gap?`margin-${ly.rtl?'right':'left'}:28px;`:'';
+ h+=`<h2>場上（${s.courts.filter((_,i)=>!cOff(i)).length} 面可用／共 ${p.courts} 面）</h2><div class="grid cg ${ly.rtl?'rtl':''}" style="grid-template-columns:repeat(${ly.cols},minmax(0,1fr))">`;
+ s.courts.forEach((c,i)=>{const off=cOff(i),nm=cName(i),can=!off&&sp&&c.length<4,ai=ly.gap>0&&i%ly.cols===ly.gap?`margin-${ly.rtl?'right':'left'}:28px;`:'';
+  if(off){h+=`<div class="box off" style="${ai}"><div class="bh" style="justify-content:center"><b class="cn"${nm.length>2?' style="font-size:22px"':''}>${esc(nm)}</b></div><div class="cnt" style="text-align:center">停用中</div></div>`;return}
   h+=`<div class="box ${c.length===4?'full':''} ${can?'tgt':''}" style="${ai}" ${can?`data-act="putc" data-i="${i}"`:''}>
-  <div class="bh ch"><span>${c.length?`<button class="btn sm" data-act="say" data-i="${i}">🔊 唱名</button>`:''}</span><span class="ct"><b class="cn">${i+1}</b><br><span class="cnt">${c.length}/4</span></span><span>${c.length?`<button class="btn bad sm" data-act="down" data-i="${i}">下場</button>`:''}</span></div>
+  <div class="bh ch"><span>${c.length?`<button class="btn sm" data-act="say" data-i="${i}">🔊 唱名</button>`:''}</span><span class="ct"><b class="cn"${nm.length>2?' style="font-size:22px"':''}>${esc(nm)}</b><br><span class="cnt">${c.length}/4</span></span><span>${c.length?`<button class="btn bad sm" data-act="down" data-i="${i}">下場</button>`:''}</span></div>
   <div class="court ${ly.vert?'v':''}">${[0,1,2,3].map(k=>`<div class="slot">${c[k]?chip(pl(c[k]),'',`data-act="resv" data-id="${c[k]}"`,(s.groups||[]).some(g=>g.includes(c[k]))||(gm&&gm.includes(c[k]))?'rv':''):'<div class="e"></div>'}</div>`).join('')}</div></div>`});
  h+=`</div><h2>排隊區</h2><div class="grid">`;
  [...q,[]].forEach((g,i)=>{const can=sp&&g.length<4;
@@ -150,7 +159,9 @@ function admin(){const p=P(),names=Object.keys(S.profiles);
  <label>每排 <input type="number" min="1" max="8" value="${p.lay.cols}" data-act="cols" style="width:60px"> 面</label>
  <label>走道在第 <input type="number" min="0" max="7" value="${p.lay.gap}" data-act="gap" style="width:60px"> 面後(0=無)</label></div>
  <div class="row"><label>排列方向 <select data-act="rtl"><option value="0" ${p.lay.rtl?'':'selected'}>左→右</option><option value="1" ${p.lay.rtl?'selected':''}>右→左</option></select></label>
- <label>球場方向 <select data-act="vert"><option value="0" ${p.lay.vert?'':'selected'}>橫式</option><option value="1" ${p.lay.vert?'selected':''}>直式</option></select></label></div></div>
+ <label>球場方向 <select data-act="vert"><option value="0" ${p.lay.vert?'':'selected'}>橫式</option><option value="1" ${p.lay.vert?'selected':''}>直式</option></select></label></div>
+ <div class="cnt" style="margin:6px 0">場地名稱與是否可使用（停用的場地不會排人、也不會自動上場）</div>
+ ${Array.from({length:p.courts},(_,i)=>`<div class="row"><b style="width:26px">${i+1}</b><input value="${esc(cName(i))}" data-act="cnm" data-i="${i}" style="width:100px"><label><input type="checkbox" data-act="coff" data-i="${i}" ${cOff(i)?'':'checked'}> 可使用</label></div>`).join('')}</div>
  <div class="pan" style="margin-top:12px"><h2 style="margin-top:0">等級與顏色</h2>
  ${p.levels.map((l,i)=>`<div class="row"><b>${i+1}</b><input value="${esc(l.n)}" data-act="ln" data-i="${i}" style="width:110px"><input type="color" value="${l.c}" data-act="lc" data-i="${i}" style="width:50px;padding:2px"><button class="btn sm bad" data-act="dell" data-i="${i}">刪</button></div>`).join('')}
  <button class="btn sm" data-act="addl">＋ 新增等級</button></div>
@@ -198,10 +209,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  else if(a==='cr')s.groups.splice(i,1);
  else if(a==='resv'){const ci=s.courts.findIndex(c=>c.includes(id));if(gm)gTog(id);else if(sel&&s.courts[ci].length<4){s.courts[ci].push(sel);sel=null;if(s.courts[ci].length===4)say(ci)}}
  else if(a==='say'){say(i,true);return}
- else if(a==='putc'&&sel&&s.courts[i].length<4){s.courts[i].push(sel);sel=null;if(s.courts[i].length===4)say(i)}
+ else if(a==='putc'&&!cOff(i)&&sel&&s.courts[i].length<4){s.courts[i].push(sel);sel=null;if(s.courts[i].length===4)say(i)}
  else if(a==='putq'&&sel){if(i>=s.queue.length)s.queue.push([]);if(s.queue[i].length<4){s.queue[i].push(sel);sel=null}}
  else if(a==='outq'){if(!gm)rm(id)}
- else if(a==='down'){const c=s.courts[i],gs=(s.groups||[]).filter(g=>g.some(x=>c.includes(x))),rn=gs.map(g=>g.map(x=>esc(pl(x).name)).join('、')).join('｜');return modal(`<b>${i+1} 號場確定下場？</b><p>${c.map(x=>esc(pl(x).name)).join('、')}</p><div class="cnt">${gs.length?`預約：${rn} 下場後會一起自動排入等待區；其他人回到待排區。`:'下場後這 4 人回到待排區，順位一區將自動上場。'}</div>`,()=>{s.courts[i]=[];sel=null;norm();gs.forEach(g=>{s.groups=s.groups.filter(z=>z!==g);const ch=g.filter(x=>!s.queue.some(q=>q.includes(x))&&!s.courts.some(cc=>cc.includes(x)));if(ch.length){const q=s.queue.find(q=>q.length+ch.length<=4);if(q)q.push(...ch);else s.queue.push(ch)}});render()},'確認下場')}
+ else if(a==='down'){const c=s.courts[i],gs=(s.groups||[]).filter(g=>g.some(x=>c.includes(x))),rn=gs.map(g=>g.map(x=>esc(pl(x).name)).join('、')).join('｜');return modal(`<b>${esc(cName(i))} 號場確定下場？</b><p>${c.map(x=>esc(pl(x).name)).join('、')}</p><div class="cnt">${gs.length?`預約：${rn} 下場後會一起自動排入等待區；其他人回到待排區。`:'下場後這 4 人回到待排區，順位一區將自動上場。'}</div>`,()=>{s.courts[i]=[];sel=null;norm();gs.forEach(g=>{s.groups=s.groups.filter(z=>z!==g);const ch=g.filter(x=>!s.queue.some(q=>q.includes(x))&&!s.courts.some(cc=>cc.includes(x)));if(ch.length){const q=s.queue.find(q=>q.length+ch.length<=4);if(q)q.push(...ch);else s.queue.push(ch)}});render()},'確認下場')}
  else if(a==='reset')return modal('<b>重設本次排打？</b><p>所有球員會回到待排區。</p>',()=>{P().sess={courts:[],queue:[]};sel=null;render()},'重設');
  else if(a==='addl')P().levels.push({n:'新等級',c:'#64748b'});
  else if(a==='dell'){const ps=P();if(ps.levels.length>1){ps.levels.splice(i,1);ps.players.forEach(q=>{if(q.lv===i)q.lv=0;else if(q.lv>i)q.lv--})}}
@@ -218,7 +229,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
  render()});
 document.addEventListener('change',e=>{const t=e.target,a=t.dataset.act;if(!a)return;const id=t.dataset.id,x=id&&pl(id);
  if(a==='prof'){S.cur=t.value;sel=null}
- else if(a==='courts')P().courts=Math.max(1,Math.min(30,+t.value||1));
+ else if(a==='courts'){P().courts=Math.max(1,Math.min(30,+t.value||1));cSet()}
+ else if(a==='cnm'){cSet()[+t.dataset.i].n=t.value.trim()||String(+t.dataset.i+1)}
+ else if(a==='coff'){const i=+t.dataset.i,off=!t.checked,cs=P().sess.courts[i]||[];
+  if(off&&cs.length){modal(`<b>停用 ${esc(cName(i))} 號場？</b><p>場上的 ${cs.length} 位球員會回到待排區。</p>`,()=>{cSet()[i].off=true;render()},'停用');render();return}
+  cSet()[i].off=off}
  else if(a==='voice'){S.voice=t.checked;if(t.checked)say(0,true)}
  else if(a==='cols')P().lay.cols=Math.max(1,Math.min(8,+t.value||1));
  else if(a==='gap')P().lay.gap=Math.max(0,+t.value||0);
