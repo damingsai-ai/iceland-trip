@@ -1,11 +1,11 @@
 {
- "version": 2,
+ "version": 1,
  "site": {
-  "title": "Daming 的網站",
-  "name": "Daming",
+  "title": "大名 的網站",
   "tagline": "記錄旅行規劃，也放一些自己做的小工具。",
   "avatar": "",
-  "intro": "嗨，歡迎來到我的個人網站。這裡收集了我做的各種網頁功能，依分類整理在下方；旅行規劃是其中一類，每個地區有自己的行程地圖與相關連結。\n最新消息會貼在公佈欄。"
+  "name": "大名",
+  "intro": "ＴＥＳＴＩＮＧ"
  },
  "facts": [],
  "links": [],
@@ -16,19 +16,27 @@
    "desc": "各地的行程規劃與實用資訊"
   },
   {
-   "id": "g2",
+   "id": "gu009oh",
+   "name": "羽球"
+  },
+  {
+   "id": "gwj02zt",
+   "parent": "gu009oh",
+   "name": "羽球排點網頁"
+  },
+  {
+   "id": "g28zubn",
    "parent": "g1",
-   "name": "冰島",
-   "desc": "冬季自駕環島 12 天 · 沿一號公路 · KEF 進出",
+   "name": "冰島行程",
    "start": "2026-11-01",
    "end": "2026-11-12",
-   "route": "data/itinerary.json"
+   "route": "IcelandTourEditor.html"
   }
  ],
  "menu": [
   {
    "id": "m1",
-   "group": "g2",
+   "group": "g1",
    "icon": "🗺️",
    "title": "行程地圖",
    "desc": "每日路線、車程、停留點與路況，可線上編輯",
@@ -36,7 +44,7 @@
   },
   {
    "id": "m2",
-   "group": "g2",
+   "group": "g1",
    "icon": "🧭",
    "title": "四方案比較",
    "desc": "A1／B1／A2／B2 四種走法切換比較",
@@ -44,7 +52,7 @@
   },
   {
    "id": "m3",
-   "group": "g2",
+   "group": "g1",
    "icon": "🚧",
    "title": "即時路況",
    "desc": "冰島公路局官方路況地圖（umferdin.is）",
@@ -52,7 +60,7 @@
   },
   {
    "id": "m4",
-   "group": "g2",
+   "group": "g1",
    "icon": "⛅",
    "title": "天氣預報",
    "desc": "冰島氣象局（vedur.is）",
@@ -60,7 +68,7 @@
   },
   {
    "id": "m5",
-   "group": "g2",
+   "group": "g1",
    "icon": "🌌",
    "title": "極光預報",
    "desc": "冰島氣象局的雲量與極光指數",
@@ -68,11 +76,26 @@
   },
   {
    "id": "m6",
-   "group": "g2",
+   "group": "g1",
    "icon": "🆘",
    "title": "安全旅遊",
    "desc": "Safetravel 官方警報與行程登記",
    "url": "https://safetravel.is/"
+  },
+  {
+   "id": "mpb2npv",
+   "icon": "🇮🇸",
+   "group": "g28zubn",
+   "title": "冰島行程地圖",
+   "desc": "排點及地圖顯示行程",
+   "url": "IcelandTourEditor.html"
+  },
+  {
+   "id": "mum40lb",
+   "icon": "🇮🇸🔢",
+   "group": "g28zubn",
+   "title": "冰島四方案比較",
+   "url": "plans.html"
   }
  ],
  "posts": [
@@ -83,5 +106,7 @@
    "title": "網站改版",
    "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"
   }
- ]
+ ],
+ "updated": "2026-12-05T05:54:55.916Z",
+ "by": "大名"
 }
