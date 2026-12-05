@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>首頁後台</title>
+<title>網站後台</title>
 <style>
 /* 後台：上方工具列（儲存狀態），三個分頁：公佈欄／選單／網站介紹 */
 :root{--bg:#f2f5f7;--surface:#fff;--ink:#15232d;--mut:#5a6a76;--line:#d8e1e7;--acc:#1f5f86;--acc-ink:#fff;--warn:#b4532a;--ok:#2c7a5e;--field:#f8fafb}
@@ -47,6 +47,9 @@ textarea{min-height:110px;resize:vertical}
 input[type=checkbox]{display:inline-block;width:auto;margin:0 6px 0 0;vertical-align:-2px}
 .gname{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:6px}.gname input{margin:0}.gname .acts{display:flex;gap:4px}.gname .acts button{padding:2px 8px}
 .gh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:18px 0 8px}.gh h3{margin:0;font-size:16px}.gh .hint{margin:0}.gh button{margin-left:auto;padding:2px 10px;font-size:13px}
+.gi.sub{margin-left:26px}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:12px 0 0;padding:4px 12px 12px}legend{font-size:13px;color:var(--mut);padding:0 4px}
+label:has(>input[type=checkbox]){display:flex;align-items:center;margin-top:12px;color:var(--ink)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
 .card h2{margin:0 0 4px;font-size:16px}
@@ -60,17 +63,17 @@ dialog::backdrop{background:#0008}
 dialog h3{margin:0 0 4px;font-size:17px}
 .dacts{display:flex;flex-direction:row-reverse;gap:8px;margin-top:14px}
 #toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px;z-index:20;max-width:90vw}
-@media (max-width:560px){.gname{grid-template-columns:1fr auto}.gname input:first-child{grid-column:1/-1}.grid2{grid-template-columns:1fr}.fact{grid-template-columns:1fr auto}.fact input:first-child{grid-column:1/-1}.item{grid-template-columns:1fr}.item .acts{justify-content:flex-start}}
+@media (max-width:560px){.gi.sub{margin-left:12px}.gname{grid-template-columns:1fr auto}.gname input:first-child{grid-column:1/-1}.grid2{grid-template-columns:1fr}.fact{grid-template-columns:1fr auto}.fact input:first-child{grid-column:1/-1}.item{grid-template-columns:1fr}.item .acts{justify-content:flex-start}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>🛠️ 首頁後台</h1><div class="row" style="margin:0"><a class="btn" href="./" target="_blank" rel="noopener">查看首頁 ↗</a><span id="who"></span></div></div></header>
+<header><div class="wrap"><h1>🛠️ 網站後台</h1><div class="row" style="margin:0"><a class="btn" href="./" target="_blank" rel="noopener">查看首頁 ↗</a><span id="who"></span></div></div></header>
 <div class="bar" id="bar" hidden><div class="wrap"><span class="state" id="state"></span><button id="discard">↶ 放棄修改</button><button class="pri" id="save">💾 儲存</button></div></div>
 <main class="wrap" id="app"></main>
 <dialog id="dlg"><form method="dialog" id="dlgf"></form></dialog>
 <div id="toast" hidden></div>
 <script>
-const DEFAULT={"version": 1, "site": {"title": "冰島旅遊規劃", "subtitle": "冰島自駕環島 · 12 天", "start": "2026-11-01", "end": "2026-11-12", "intro": "這裡是我們冰島自駕旅行的入口。每天的路線、車程與停留點都在「行程地圖」，四種走法放在「四方案比較」；出發前與路上的最新消息會貼在公佈欄。\n冬季路況變化快，每天出發前記得先看路況與天氣。"}, "facts": [{"id": "f1", "label": "日期", "value": "11/1（日）– 11/12（四）"}, {"id": "f2", "label": "交通", "value": "租車自駕，沿一號公路環島"}, {"id": "f3", "label": "進出機場", "value": "凱夫拉維克國際機場（KEF）"}, {"id": "f4", "label": "緊急電話", "value": "112"}], "groups": [{"id": "g1", "name": "冰島旅遊", "desc": "行程、路線與方案"}, {"id": "g2", "name": "實用連結", "desc": "出發前與路上必看的官方網站"}], "menu": [{"id": "m1", "icon": "🗺️", "title": "行程地圖", "desc": "每日路線、車程、停留點與路況，可線上編輯", "url": "IcelandTourEditor.html", "group": "g1"}, {"id": "m2", "icon": "🧭", "title": "四方案比較", "desc": "A1／B1／A2／B2 四種走法切換比較", "url": "plans.html", "group": "g1"}, {"id": "m3", "icon": "🚧", "title": "即時路況", "desc": "冰島公路局官方路況地圖（umferdin.is）", "url": "https://umferdin.is/en", "group": "g2"}, {"id": "m4", "icon": "⛅", "title": "天氣預報", "desc": "冰島氣象局（vedur.is）", "url": "https://en.vedur.is/", "group": "g2"}, {"id": "m5", "icon": "🌌", "title": "極光預報", "desc": "冰島氣象局的雲量與極光指數", "url": "https://en.vedur.is/weather/forecasts/aurora/", "group": "g2"}, {"id": "m6", "icon": "🆘", "title": "安全旅遊", "desc": "Safetravel 官方警報與行程登記", "url": "https://safetravel.is/", "group": "g2"}], "posts": [{"id": "p1", "date": "2026-12-05", "pinned": true, "title": "首頁上線了", "body": "網站多了首頁：選單依分類排列，可以到行程地圖、四方案比較與各種實用連結。\n公佈欄、選單與分類由管理員在後台（頁面最下方的「管理後台」）維護。"}]};
+const DEFAULT={"version": 2, "site": {"title": "Daming 的網站", "name": "Daming", "tagline": "記錄旅行規劃，也放一些自己做的小工具。", "avatar": "", "intro": "嗨，歡迎來到我的個人網站。這裡收集了我做的各種網頁功能，依分類整理在下方；旅行規劃是其中一類，每個地區有自己的行程地圖與相關連結。\n最新消息會貼在公佈欄。"}, "facts": [], "links": [], "groups": [{"id": "g1", "name": "旅行", "desc": "各地的行程規劃與實用資訊"}, {"id": "g2", "parent": "g1", "name": "冰島", "desc": "冬季自駕環島 12 天 · 沿一號公路 · KEF 進出", "start": "2026-11-01", "end": "2026-11-12", "route": "data/itinerary.json"}], "menu": [{"id": "m1", "group": "g2", "icon": "🗺️", "title": "行程地圖", "desc": "每日路線、車程、停留點與路況，可線上編輯", "url": "IcelandTourEditor.html"}, {"id": "m2", "group": "g2", "icon": "🧭", "title": "四方案比較", "desc": "A1／B1／A2／B2 四種走法切換比較", "url": "plans.html"}, {"id": "m3", "group": "g2", "icon": "🚧", "title": "即時路況", "desc": "冰島公路局官方路況地圖（umferdin.is）", "url": "https://umferdin.is/en"}, {"id": "m4", "group": "g2", "icon": "⛅", "title": "天氣預報", "desc": "冰島氣象局（vedur.is）", "url": "https://en.vedur.is/"}, {"id": "m5", "group": "g2", "icon": "🌌", "title": "極光預報", "desc": "冰島氣象局的雲量與極光指數", "url": "https://en.vedur.is/weather/forecasts/aurora/"}, {"id": "m6", "group": "g2", "icon": "🆘", "title": "安全旅遊", "desc": "Safetravel 官方警報與行程登記", "url": "https://safetravel.is/"}], "posts": [{"id": "p1", "date": "2026-12-05", "pinned": true, "title": "網站改版", "body": "首頁改成個人網站：上方是自我介紹，下方依分類整理各種網頁功能。\n旅行底下依地區分開，冰島是第一個；之後的新地區、新功能都會加在這裡。"}]};
 const WORKER_URL='https://iceland-trip.jasper-chien0904.workers.dev';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -80,7 +83,7 @@ const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,''))
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 const today=()=>new Date().toLocaleDateString('sv-SE');
 function toast(t,ms=3500){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,ms)}
-let PW=LS.get('adminPw')||'',ME=LS.get('tripName')||'',DOC=null,BASE='',SHA=null,TAB=LS.get('adminTab')||'posts',BUSY=false;
+let PW=LS.get('adminPw')||'',ME=LS.get('tripName')||'',DOC=null,BASE='',SHA=null,TAB=LS.get('adminTab')||'site',BUSY=false;
 const wFetch=(p,o={})=>fetch(WORKER_URL+p,{...o,headers:{...(o.headers||{}),'X-Trip-Password':PW},cache:'no-store'});
 const dirty=()=>DOC&&JSON.stringify(DOC)!==BASE;
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -115,13 +118,13 @@ async function getRemote(){
  return{data,sha:j.sha}}
 async function load(){
  $('#app').innerHTML='<p class="hint" style="margin-top:20px">⏳ 讀取中…</p>';
- try{const g=await getRemote();SHA=g.sha;DOC=g.data||clone(DEFAULT);DOC.site??={};DOC.facts??=[];DOC.groups??=[];DOC.menu??=[];DOC.posts??=[];
+ try{const g=await getRemote();SHA=g.sha;DOC=g.data||clone(DEFAULT);DOC.site??={};DOC.facts??=[];DOC.links??=[];DOC.groups??=[];DOC.menu??=[];DOC.posts??=[];
   BASE=g.data?JSON.stringify(DOC):'';if(!g.data)toast('首頁資料檔還沒建立，目前是預設內容；按「💾 儲存」就會建立',6000);
   view()}catch(e){if(!PW)loginView(String(e));else $('#app').innerHTML=`<p style="color:var(--warn);margin-top:20px">⚠️ ${esc(e)}</p><button onclick="load()">再試一次</button>`}}
 function changed(){const B=BASE?JSON.parse(BASE):{},n=[];
  if(JSON.stringify(DOC.posts)!==JSON.stringify(B.posts))n.push('公佈欄');
- if(JSON.stringify(DOC.menu)!==JSON.stringify(B.menu)||JSON.stringify(DOC.groups)!==JSON.stringify(B.groups))n.push('選單');
- if(JSON.stringify(DOC.site)!==JSON.stringify(B.site)||JSON.stringify(DOC.facts)!==JSON.stringify(B.facts))n.push('網站介紹');return n}
+ if(JSON.stringify(DOC.menu)!==JSON.stringify(B.menu)||JSON.stringify(DOC.groups)!==JSON.stringify(B.groups))n.push('分類與功能');
+ if(JSON.stringify(DOC.site)!==JSON.stringify(B.site)||JSON.stringify(DOC.facts)!==JSON.stringify(B.facts)||JSON.stringify(DOC.links)!==JSON.stringify(B.links))n.push('自我介紹');return n}
 async function save(){
  if(!dirty()||BUSY)return;BUSY=true;bar();
  try{const g=await getRemote();
@@ -152,7 +155,7 @@ const val=(f,s)=>f.querySelector(s).value.trim();
 /* ===== 畫面 ===== */
 function view(){
  $('#who').innerHTML=`<span class="hint">${esc(ME)}</span> <button id="lo">登出</button>`;$('#lo').onclick=logout;
- const tabs=[['posts','📌 公佈欄'],['menu','🧭 選單'],['site','📝 網站介紹']];
+ const tabs=[['site','👤 自我介紹'],['menu','🗂️ 分類與功能'],['posts','📌 公佈欄']];
  $('#app').innerHTML=`<nav class="tabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" data-t="${k}" class="${TAB===k?'on':''}" aria-selected="${TAB===k}">${t}</button>`).join('')}</nav><div class="panel" id="panel"></div>`;
  $('#app').querySelector('.tabs').onclick=e=>{const k=e.target.closest('[data-t]')?.dataset.t;if(k){TAB=k;LS.set('adminTab',k);view()}};
  ({posts:postsView,menu:menuView,site:siteView})[TAB]();bar()}
@@ -183,44 +186,76 @@ function postDialog(i){const p=i>=0?DOC.posts[i]:{date:today(),author:ME};
   Object.keys(n).forEach(k=>{if(n[k]===''||n[k]===false)delete n[k]});
   if(i>=0)DOC.posts[i]=n;else DOC.posts.push({id:uid('p'),...n});view()})}
 
-/* 選單與分類 */
+/* 分類與功能 */
 const PAGES=['IcelandTourEditor.html','plans.html','./'];
-const gkey=m=>DOC.groups.some(g=>g.id===m.group)?m.group:''; // 找不到分類的算「未分類」
-function menuView(){const M=DOC.menu,G=DOC.groups;
- const secs=[...G.map(g=>({id:g.id,name:g.name||'（未命名分類）',desc:g.desc})),{id:'',name:G.length?'其他（未分類）':'選單',desc:''}];
+const G=()=>DOC.groups;
+const gById=id=>G().find(g=>g.id===id);
+const isTop=g=>!g.parent||!gById(g.parent);
+const topsOf=()=>G().filter(isTop);
+const kidsOf=t=>G().filter(g=>g.parent===t.id);
+const gpath=g=>g?(isTop(g)?g.name:`${gById(g.parent).name} › ${g.name}`):'';
+const gkey=m=>gById(m.group)?m.group:''; // 找不到分類的算「未分類」
+function sibMove(g,d){const sib=G().map((x,j)=>j).filter(j=>(isTop(G()[j])&&isTop(g))||(!isTop(g)&&G()[j].parent===g.parent)),i=G().indexOf(g),p=sib.indexOf(i),q=sib[p+d];
+ if(q!=null)[G()[i],G()[q]]=[G()[q],G()[i]]}
+function menuView(){const M=DOC.menu;
+ const order=[];topsOf().forEach(t=>{order.push(t);kidsOf(t).forEach(k=>order.push(k))});
+ const cnt=g=>M.filter(m=>m.group===g.id).length;
+ const gRow=g=>{const top=isTop(g);return`<div class="item gi${top?'':' sub'}${g.hidden?' off':''}"><div><h3>${g.hidden?'<span class="tag hid">已隱藏</span>':''}${top?'📁':'└ 📍'} ${esc(g.name||'（未命名）')}</h3>
+  <div class="sub">${[top?'大分類':'子分類',cnt(g)+' 個功能',g.start?`${g.start.replace(/-/g,'/')}${g.end?' – '+g.end.replace(/-/g,'/'):''}`:'',g.route?'路線：'+g.route:'',g.desc||''].filter(Boolean).map(esc).join(' · ')}</div></div>
+  <div class="acts">${top?`<button data-ga="sub" data-id="${g.id}">＋子分類</button>`:''}<button data-ga="up" data-id="${g.id}" aria-label="上移">⬆</button><button data-ga="down" data-id="${g.id}" aria-label="下移">⬇</button><button data-ga="edit" data-id="${g.id}">編輯</button><button class="dan" data-ga="del" data-id="${g.id}">刪除</button></div></div>`};
  const itemHtml=(m,i)=>`<div class="item${m.hidden?' off':''}"><div><h3>${m.hidden?'<span class="tag hid">已隱藏</span>':''}${esc(m.icon||'')} ${esc(m.title||'（無名稱）')}</h3><div class="sub">${esc(m.url||'')} · ${esc(m.desc||'')}</div></div>
   <div class="acts"><button data-a="up" data-i="${i}" aria-label="上移">⬆</button><button data-a="down" data-i="${i}" aria-label="下移">⬇</button><button data-a="edit" data-i="${i}">編輯</button><button data-a="hide" data-i="${i}">${m.hidden?'顯示':'隱藏'}</button><button class="dan" data-a="del" data-i="${i}">刪除</button></div></div>`;
- $('#panel').innerHTML=`<div class="card"><h2>分類</h2><p class="hint">首頁的選單會依分類分區顯示，順序同這裡。沒有指定分類的選單會放在最後的「其他」。</p>
-  <div id="groups">${G.map((g,i)=>`<div class="gname"><input data-g="${i}" data-x="name" value="${esc(g.name||'')}" placeholder="分類名稱" aria-label="分類名稱"><input data-g="${i}" data-x="desc" value="${esc(g.desc||'')}" placeholder="說明（選填）" aria-label="分類說明">
-   <span class="acts"><button data-ga="up" data-i="${i}" aria-label="上移">⬆</button><button data-ga="down" data-i="${i}" aria-label="下移">⬇</button><button class="dan" data-ga="del" data-i="${i}" aria-label="刪除分類">✕</button></span></div>`).join('')||'<p class="hint">還沒有分類，所有選單會放在同一區。</p>'}</div>
-  <div class="row" style="margin-top:10px"><button id="gadd">＋ 新增分類</button></div></div>
-  <div class="row"><button class="pri" id="madd">＋ 新增選單</button><span class="hint">⬆⬇ 在同一個分類裡調整順序；要換分類請按「編輯」。</span></div>
+ const secs=[...order.map(g=>({id:g.id,name:gpath(g),sub:!isTop(g)})),{id:'',name:order.length?'未分類':'功能'}];
+ $('#panel').innerHTML=`<div class="card"><h2>分類</h2><p class="hint">大分類（例如「旅行」）底下可以有子分類（例如「冰島」、「日本」）。旅行地區可以填日期與路線資料，首頁會顯示倒數與路線縮圖。順序同首頁。</p>
+  <div class="list" id="gtree">${order.map(gRow).join('')||'<p class="hint">還沒有分類。</p>'}</div>
+  <div class="row" style="margin-top:10px"><button id="gadd">＋ 新增大分類</button></div></div>
+  <div class="row"><button class="pri" id="madd">＋ 新增功能</button><span class="hint">⬆⬇ 在同一個分類裡調整順序；要換分類請按「編輯」。</span></div>
   <div id="mlist">${secs.map(s=>{const idx=M.map((m,i)=>i).filter(i=>gkey(M[i])===s.id);if(!idx.length&&s.id==='')return'';
-   return`<div class="gh"><h3>${esc(s.name)}</h3>${s.desc?`<span class="hint">${esc(s.desc)}</span>`:''}<button data-a="addto" data-g="${s.id}">＋ 加到這一類</button></div>
-   <div class="list">${idx.map(i=>itemHtml(M[i],i)).join('')||'<p class="hint">這個分類還沒有選單。</p>'}</div>`}).join('')}</div>`;
- $('#madd').onclick=()=>menuDialog(-1,G[0]?.id||'');
- $('#gadd').onclick=()=>{G.push({id:uid('g'),name:'新分類'});view();const ins=$('#groups').querySelectorAll('input[data-x=name]');const el=ins[ins.length-1];el?.focus();el?.select()};
- $('#groups').oninput=e=>{const t=e.target;if(t.dataset.g!=null){const g=G[+t.dataset.g];g[t.dataset.x]=t.value;if(t.dataset.x==='desc'&&!t.value)delete g.desc;bar()}};
- $('#groups').onchange=()=>view();
- $('#groups').onclick=e=>{const b=e.target.closest('[data-ga]');if(!b)return;const i=+b.dataset.i,g=G[i];
-  if(b.dataset.ga==='up')move(G,i,-1);if(b.dataset.ga==='down')move(G,i,1);
-  if(b.dataset.ga==='del'){const n=M.filter(m=>m.group===g.id).length;
-   if(!confirm(`刪除分類「${g.name||''}」？`+(n?`\n裡面的 ${n} 個選單會移到「其他」。`:'')))return;
-   M.forEach(m=>{if(m.group===g.id)delete m.group});G.splice(i,1)}
+   return`<div class="gh"><h3>${esc(s.name)}</h3><button data-a="addto" data-g="${s.id}">＋ 加到這裡</button></div>
+   <div class="list">${idx.map(i=>itemHtml(M[i],i)).join('')||'<p class="hint">這裡還沒有功能。</p>'}</div>`}).join('')}</div>`;
+ $('#gadd').onclick=()=>groupDialog(null,'');
+ $('#madd').onclick=()=>menuDialog(-1,(order.find(g=>!isTop(g))||order[0])?.id||'');
+ $('#gtree').onclick=e=>{const b=e.target.closest('[data-ga]');if(!b)return;const g=gById(b.dataset.id),a=b.dataset.ga;
+  if(a==='sub')return groupDialog(null,g.id);
+  if(a==='edit')return groupDialog(g);
+  if(a==='up'||a==='down')sibMove(g,a==='up'?-1:1);
+  if(a==='del'){const ks=kidsOf(g),n=cnt(g);
+   const to=isTop(g)?'未分類':`「${gById(g.parent).name}」`;
+   if(!confirm(`刪除分類「${g.name||''}」？`+(n?`\n裡面的 ${n} 個功能會移到${to}。`:'')+(ks.length?`\n它的 ${ks.length} 個子分類會變成大分類。`:'')))return;
+   M.forEach(m=>{if(m.group===g.id){if(isTop(g))delete m.group;else m.group=g.parent}});
+   ks.forEach(k=>delete k.parent);G().splice(G().indexOf(g),1)}
   view()};
  $('#mlist').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='addto')return menuDialog(-1,b.dataset.g);
   const i=+b.dataset.i,m=M[i];
   if(a==='edit')return menuDialog(i);
-  if(a==='up'||a==='down'){const same=M.map((x,j)=>j).filter(j=>gkey(M[j])===gkey(m)),p=same.indexOf(i),q=same[p+(a==='up'?-1:1)];
-   if(q!=null)[M[i],M[q]]=[M[q],M[i]]}
+  if(a==='up'||a==='down'){const same=M.map((x,j)=>j).filter(j=>gkey(M[j])===gkey(m)),p=same.indexOf(i),q=same[p+(a==='up'?-1:1)];if(q!=null)[M[i],M[q]]=[M[q],M[i]]}
   if(a==='hide'){m.hidden=!m.hidden;if(!m.hidden)delete m.hidden}
-  if(a==='del'){if(!confirm('刪除選單「'+(m.title||'')+'」？'))return;M.splice(i,1)}
+  if(a==='del'){if(!confirm('刪除功能「'+(m.title||'')+'」？'))return;M.splice(i,1)}
   view()}}
-function menuDialog(i,g0){const m=i>=0?DOC.menu[i]:{icon:'🔗',group:g0||''};const G=DOC.groups;
- dialog(`<h3>${i>=0?'編輯選單':'新增選單'}</h3>
+function groupDialog(g,parent0){const isNew=!g;g=g||{parent:parent0};
+ const canSub=!kidsOf(g).length||isNew; // 有子分類的大分類不能再放到別的分類底下
+ const tops=topsOf().filter(t=>t.id!==g.id);
+ dialog(`<h3>${isNew?(parent0?'新增子分類':'新增大分類'):'編輯分類'}</h3>
+  <label>名稱<input id="n" value="${esc(g.name||'')}" placeholder="例如：旅行、冰島、日本、工具" required></label>
+  <label>說明（選填，顯示在名稱旁）<input id="d" value="${esc(g.desc||'')}"></label>
+  <label>放在哪裡<select id="p" ${canSub?'':'disabled'}><option value="">（大分類）</option>${tops.map(t=>`<option value="${esc(t.id)}" ${g.parent===t.id?'selected':''}>${esc(t.name)} 底下</option>`).join('')}</select></label>
+  ${canSub?'':'<p class="hint">這個分類底下還有子分類，所以只能當大分類。</p>'}
+  <fieldset id="trip"><legend>旅行地區（選填，子分類才會顯示）</legend>
+   <div class="grid2"><label>出發日<input id="s" type="date" value="${esc(g.start||'')}"></label><label>回程日<input id="e" type="date" value="${esc(g.end||'')}"></label></div>
+   <label>路線資料檔（有的話首頁會畫路線縮圖）<input id="r" list="routes" value="${esc(g.route||'')}" placeholder="data/itinerary.json"><datalist id="routes"><option value="data/itinerary.json"></option></datalist></label></fieldset>
+  <label><input type="checkbox" id="h" ${g.hidden?'checked':''}>先隱藏，不在首頁顯示</label>`,f=>{
+  const n={...g,name:val(f,'#n'),desc:val(f,'#d'),parent:canSub?f.querySelector('#p').value:'',start:val(f,'#s'),end:val(f,'#e'),route:val(f,'#r'),hidden:f.querySelector('#h').checked};
+  if(!n.name){toast('請填分類名稱');return false}
+  if(n.start&&n.end&&n.end<n.start){toast('回程日不能早於出發日');return false}
+  Object.keys(n).forEach(k=>{if(n[k]===''||n[k]===false)delete n[k]});
+  if(isNew)G().push({id:uid('g'),...n});else G()[G().indexOf(g)]=n;view()});
+ const p=$('#dlgf #p'),trip=$('#dlgf #trip');const sync=()=>trip.hidden=!p.value;p.onchange=sync;sync()}
+function menuDialog(i,g0){const m=i>=0?DOC.menu[i]:{icon:'🔗',group:g0||''};
+ const opts=[];topsOf().forEach(t=>{opts.push(t);kidsOf(t).forEach(k=>opts.push(k))});
+ dialog(`<h3>${i>=0?'編輯功能':'新增功能'}</h3>
   <div class="grid2"><label>圖示（一個表情符號）<input id="ic" value="${esc(m.icon||'')}" maxlength="8"></label><label>名稱<input id="t" value="${esc(m.title||'')}" required></label></div>
-  <label>分類<select id="g">${G.map(g=>`<option value="${esc(g.id)}" ${gkey(m)===g.id?'selected':''}>${esc(g.name||'（未命名分類）')}</option>`).join('')}<option value="" ${gkey(m)===''?'selected':''}>${G.length?'其他（未分類）':'（不分類）'}</option></select></label>
+  <label>分類<select id="g">${opts.map(g=>`<option value="${esc(g.id)}" ${gkey(m)===g.id?'selected':''}>${esc(gpath(g))}</option>`).join('')}<option value="" ${gkey(m)===''?'selected':''}>（未分類）</option></select></label>
   <label>說明（顯示在名稱下面）<input id="ds" value="${esc(m.desc||'')}"></label>
   <label>連結<input id="u" list="pages" value="${esc(m.url||'')}" placeholder="plans.html 或 https://…" required><datalist id="pages">${PAGES.map(p=>`<option value="${p}"></option>`).join('')}</datalist></label>
   <p class="hint">網站裡的頁面填檔名，例如 <code>plans.html</code>；外部網站填完整網址（https:// 開頭），首頁會用新分頁開啟。</p>`,f=>{
@@ -229,24 +264,24 @@ function menuDialog(i,g0){const m=i>=0?DOC.menu[i]:{icon:'🔗',group:g0||''};co
   const n={...m,icon:val(f,'#ic'),title:val(f,'#t'),group:f.querySelector('#g').value,desc:val(f,'#ds'),url:u};Object.keys(n).forEach(k=>{if(n[k]==='')delete n[k]});
   if(i>=0)DOC.menu[i]=n;else DOC.menu.push({id:uid('m'),...n});view()})}
 
-/* 網站介紹 */
-function siteView(){const S=DOC.site,F=DOC.facts;
- $('#panel').innerHTML=`<div class="card"><h2>標題與日期</h2>
-  <label>網站標題<input data-k="title" value="${esc(S.title||'')}"></label>
-  <label>副標題（標題上方的小字）<input data-k="subtitle" value="${esc(S.subtitle||'')}"></label>
-  <div class="grid2"><label>出發日<input type="date" data-k="start" value="${esc(S.start||'')}"></label><label>回程日<input type="date" data-k="end" value="${esc(S.end||'')}"></label></div>
-  <p class="hint">首頁會依日期顯示「距離出發還有幾天」或「旅程第幾天」。</p></div>
-  <div class="card"><h2>介紹文字</h2><label>每一段換行分開；網址會自動變成連結<textarea data-k="intro" rows="6">${esc(S.intro||'')}</textarea></label></div>
-  <div class="card"><h2>旅程資訊</h2><p class="hint">顯示在介紹下方的一欄一欄資訊，例如日期、航班、住宿、緊急電話。</p>
-  <div id="facts">${F.map((f,i)=>`<div class="fact"><input data-f="${i}" data-x="label" value="${esc(f.label||'')}" placeholder="項目" aria-label="項目"><input data-f="${i}" data-x="value" value="${esc(f.value||'')}" placeholder="內容" aria-label="內容">
-   <span class="acts"><button data-a="up" data-i="${i}" aria-label="上移">⬆</button><button data-a="down" data-i="${i}" aria-label="下移">⬇</button><button class="dan" data-a="del" data-i="${i}" aria-label="刪除">✕</button></span></div>`).join('')}</div>
-  <div class="row" style="margin-top:10px"><button id="fadd">＋ 新增一欄</button></div></div>`;
+/* 自我介紹 */
+function listEditor(id,arr,a,b,pa,pb){return`<div id="${id}">${arr.map((f,i)=>`<div class="fact"><input data-l="${id}" data-f="${i}" data-x="${a}" value="${esc(f[a]||'')}" placeholder="${pa}" aria-label="${pa}"><input data-l="${id}" data-f="${i}" data-x="${b}" value="${esc(f[b]||'')}" placeholder="${pb}" aria-label="${pb}">
+ <span class="acts"><button data-l="${id}" data-a="up" data-i="${i}" aria-label="上移">⬆</button><button data-l="${id}" data-a="down" data-i="${i}" aria-label="下移">⬇</button><button class="dan" data-l="${id}" data-a="del" data-i="${i}" aria-label="刪除">✕</button></span></div>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><button data-l="${id}" data-a="add">＋ 新增一欄</button></div>`}
+function siteView(){const S=DOC.site,L={facts:DOC.facts,links:DOC.links};
+ $('#panel').innerHTML=`<div class="card"><h2>基本資料</h2>
+  <div class="grid2"><label>名字（首頁最上面的大字）<input data-k="name" value="${esc(S.name||'')}"></label><label>網站名稱（瀏覽器分頁標題）<input data-k="title" value="${esc(S.title||'')}"></label></div>
+  <label>一句話介紹<input data-k="tagline" value="${esc(S.tagline||'')}"></label>
+  <label>頭像：一個表情符號或文字（例如 🧭），或圖片網址；留白會用名字的第一個字<input data-k="avatar" value="${esc(S.avatar||'')}" placeholder="🧭 或 https://…/me.jpg"></label></div>
+  <div class="card"><h2>關於我</h2><label>每一段換行分開；網址會自動變成連結<textarea data-k="intro" rows="7">${esc(S.intro||'')}</textarea></label></div>
+  <div class="card"><h2>個人資訊</h2><p class="hint">顯示在「關於我」下方，例如所在地、興趣、工作。</p>${listEditor('facts',L.facts,'label','value','項目','內容')}</div>
+  <div class="card"><h2>聯絡與連結</h2><p class="hint">顯示在名字下方的小按鈕，例如 Email（mailto:你的信箱）、Instagram、GitHub。</p>${listEditor('links',L.links,'label','url','名稱','網址')}</div>`;
  $('#panel').oninput=e=>{const t=e.target;
   if(t.dataset.k){S[t.dataset.k]=t.value;if(!t.value)delete S[t.dataset.k]}
-  if(t.dataset.f!=null)F[+t.dataset.f][t.dataset.x]=t.value;bar()};
- $('#facts').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=+b.dataset.i;
-  if(b.dataset.a==='up')move(F,i,-1);if(b.dataset.a==='down')move(F,i,1);if(b.dataset.a==='del')F.splice(i,1);view()};
- $('#fadd').onclick=()=>{F.push({id:uid('f'),label:'',value:''});view();const ins=$('#facts').querySelectorAll('input');ins[ins.length-2]?.focus()}}
+  if(t.dataset.l)L[t.dataset.l][+t.dataset.f][t.dataset.x]=t.value;bar()};
+ $('#panel').onclick=e=>{const b=e.target.closest('button[data-l]');if(!b)return;const arr=L[b.dataset.l],i=+b.dataset.i;
+  if(b.dataset.a==='add'){arr.push(b.dataset.l==='facts'?{id:uid('f'),label:'',value:''}:{id:uid('l'),label:'',url:''});view();const ins=$('#'+b.dataset.l).querySelectorAll('input');ins[ins.length-2]?.focus();return}
+  if(b.dataset.a==='up')move(arr,i,-1);if(b.dataset.a==='down')move(arr,i,1);if(b.dataset.a==='del')arr.splice(i,1);view()}}
 
 PW?load():loginView();
 </script>
