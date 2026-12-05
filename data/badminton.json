@@ -94,12 +94,38 @@
       "gap": 0,
       "rtl": false,
       "vert": false
-     }
+     },
+     "cset": [
+      {
+       "n": "1",
+       "off": true
+      },
+      {
+       "n": "2",
+       "off": true
+      },
+      {
+       "n": "D",
+       "off": false
+      },
+      {
+       "n": "C",
+       "off": false
+      },
+      {
+       "n": "B",
+       "off": false
+      },
+      {
+       "n": "A",
+       "off": false
+      }
+     ]
     }
    },
-   "updated": "2026-12-05T08:40:12.171Z"
+   "updated": "2026-12-05T08:41:21.444Z"
   }
  },
- "updated": "2026-12-05T08:40:12.171Z",
+ "updated": "2026-12-05T08:41:21.444Z",
  "by": "羽水"
 }
